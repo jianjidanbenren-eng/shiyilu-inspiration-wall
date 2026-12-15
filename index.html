@@ -186,9 +186,6 @@
   #journal input,#journal textarea {display:block;margin-top:6px;width:100%;font:16px/1.55 var(--sans);color:var(--ink);resize:vertical;border:1px solid var(--line);border-radius:6px;padding:9px;background:white}
   #journal #suggest {justify-self:start;margin-top:-10px}
   #boardSelector {border-top:1px solid var(--line);padding-top:15px}
-  #labList {gap:4px;font-size:14px;background:var(--soft);padding:3px;border-radius:8px}
-  #labList button {height:36px;flex:1;border-radius:5px}
-  #labList [aria-pressed=true],#slow[aria-pressed=true] {color:white;background:var(--ink)}
   #stage {border-radius:9px;overflow:hidden;background:#b3c7cc}
   #stage svg {width:100%}
   #stage.type,#stage.ink {padding:16px}
@@ -248,6 +245,39 @@
     #modalMeta {max-width:35%}
     .mast .frame {padding:0 10px}
   }
+  #labName {font:600 19px/1.4 var(--serif)}
+  #practice #parameter {white-space:pre-wrap;overflow-wrap:anywhere}
+  #readout {font:600 13px var(--mono);color:var(--red)}
+  #compareBar,.pickRow,.toggles {display:flex;gap:6px;align-items:center}
+  .pickRow {margin-bottom:6px}
+  .pickRow span {flex:0 0 48px;font-size:14px}
+  .pickRow button,#compareBar button,.toggle {flex:1;min-height:39px;font-size:13px;background:#f0eee5;border-radius:6px;padding:4px 2px}
+  .pickRow button[aria-pressed=true],#compareBar button[aria-pressed=true],.toggle[aria-pressed=true] {background:var(--ink);color:white}
+  .toggle[aria-pressed=true]::before {content:"✓ ";color:#f3d19b}
+  .pickRow i {display:block;margin:3px auto;border-radius:50%;width:19px;height:19px;border:1px solid #b8b7ad}
+  #stage canvas,#playMark {display:block;width:100%}
+  #stage.spec {display:flex;padding:22px 6%;gap:6%;justify-content:center}
+  .spec>div {width:47%;max-width:175px;background:#fffcf3;overflow:hidden;text-align:center;padding-bottom:14px}
+  .spec small,.spec strong {display:block;margin-top:9px}
+  .sampleArt {height:82px;background:linear-gradient(35deg,#173c61 35%,transparent 35%),linear-gradient(-45deg,#578189 44%,transparent 44%),radial-gradient(circle at 38% 37%,#be432b 15%,transparent 16%),#f4dfb3}
+  .spec>div+div .sampleArt {background:radial-gradient(circle at 60% 30%,#f9edcf 14%,transparent 15%),linear-gradient(#df6747 55%,transparent 55%),repeating-linear-gradient(0deg,#f9edcf 0 1px,#173c61 1px 6px)}
+  .vocab,.clean {padding:30px 18px}
+  .example,.event {position:relative;max-width:300px;margin:auto;color:#193750}
+  .example {background:#f9edcf;display:grid}
+  .example i {position:absolute;background:#b83b22}
+  .example>div {padding:8px;background:#173c61;color:#f9edcf}
+  .event {border-radius:8px;padding:25px 18px}
+  .event strong {display:block;font:700 26px var(--serif);margin:14px 0 9px}
+  .event b {position:absolute;top:10px;right:10px;background:#bb3826;color:white;padding:1px 9px;border-radius:15px;font-size:12px}
+  .event span {font-size:14px}
+  .foot .icon {margin-right:0}
+  #stage.type {background:#d7d9d5}
+  .edition {max-width:360px;margin:auto;padding-block:16px;background:white;color:#242a26;font:15px var(--serif)}
+  .edition strong {display:block;font-size:22px;margin:10px 0}
+  .edition small {font:11px var(--mono);letter-spacing:.08em}
+  .edition p {margin:12px 0}
+  .edition .row {padding-bottom:6px;border-bottom:1px solid}
+  .reed {height:50px;background:linear-gradient(150deg,transparent 42%,#333b33 42% 60%,transparent 60%),repeating-linear-gradient(113deg,#343f32 0 1px,#d4d7d0 1px 6px)}
 </style>
 </head>
 <body>
@@ -349,8 +379,13 @@
         </details>
       </section>
       <section id="practice" class="sheet" hidden>
-        <div id="labList" class="row" role="group" aria-label="切换练习"></div>
+        <div id="labName"></div>
+        <div id="compareBar" role="group" aria-label="对比图层" hidden>
+          <button data-view="0">基准图</button><button data-view="1">改后图</button><button data-view="2">差异标红</button>
+        </div>
         <div id="stage"></div>
+        <span id="readout" role="status" hidden></span>
+        <button id="playAction" class="pill red" hidden></button>
         <div id="motionActions" class="row" hidden>
           <button class="pill red" id="doDrop">落印</button>
           <button class="pill" id="slow" aria-pressed="false">慢放 ×⅓</button>
@@ -361,6 +396,7 @@
         <code id="parameter"></code>
         <div class="row wrap">
           <button id="takeLab" class="pill red">带进手记</button>
+          <button class="pill" id="copySpec" hidden>复制 DESIGN.md</button>
           <button id="copyLab" class="pill">复制练习指令</button>
         </div>
         <details id="feels">
@@ -778,7 +814,7 @@
         <div class="row foot">
           ${url ? `<a class="source-pill" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(domainOf(url))}</span>${arrowIcon}</a>` : ''}
           ${board ? `<span class="board">${esc(board)}</span>` : ''}
-          <button class="try" aria-label="试一试${LABS[l.lab][0]} · ${esc(it.title)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>试${LABS[l.lab][0]}</button>
+          <button class="try" aria-label="${l.lab ? '试一试'+LABS[l.lab][0] : '记一笔'} · ${esc(it.title)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>${l.lab ? (l.lab==='diff'?'找差异':'试'+LABS[l.lab][0]) : '记一笔'}</button>
           ${url || note ? `<button class="icon copy" title="复制${note?'启发':'链接'}" aria-label="复制${note?'启发':'链接'}">${copyIcon}</button>` : ''}
         </div>
       </div>
@@ -846,7 +882,7 @@
 
   // Keep the reading sequence stable even if an item moves to another board.
   let sequence = [], pos = 0;
-  function showItem(i,pane='study') {
+  function showItem(i,pane=detail.open && !$('practice').hidden?'practice':'study') {
     if (!sequence[i]) return;
     pos = i;
     const it = state.current = sequence[i];
@@ -925,22 +961,22 @@
   // These are exercises written for this wall. Numbers belong to the demo, not the source project.
   const lessons = new Map([
     ['github.com/dmtrbrl/leafthrough', ['page','翻页 触感 动效 纸张','书页为什么像硬板？','翻到一半，盯住书脊和外沿。书脊留在原位，纸的各段却转过不同的角度，页边也就有了弧度。','把弯度调到零，再调到一半。来回拖过中线，检查页根有没有漂走。','只借书页弯起的手感，保留原来的装订和版心。']],
-    ['github.com/voltagent/awesome-design-md',['ink','配色 规范 设计系统','让第二张卡沿用第一张的规矩','把颜色按用途命名。比如标记和编号共用一种强调色，正文另用墨色。改一处就知道哪些地方应该跟着变。','只换强调色，检查正文是否也被误改。把保留项写进下一轮任务书。','只借按用途命名的色板，字号和间距照旧。']],
-    ['testdino.com/blog/ai-visual-regression-testing',['type','排版 验收 视觉回归','多一个字，落款还在原位吗？','把改动前后的同一屏并排看。固定窗口宽度、字体和内容，先让动画停下来，才看得清哪一行挪了位置。','先记住段落末行，再增加留白，检查落款是否被挤出画面。','只借固定条件下的截图对比，先检查最窄一屏。']],
-    ['github.com/rain-dust/paper-vinyl',['motion','动效 触感 验收','哪一拍开始动？','先有一个看得见的接触点，再让下一件事发生。试着把落针和转动的关系换成一枚印章碰到纸、留下印迹。','放慢落印，盯住接触那一瞬。印泥有没有提前出现在纸上？','只借接触后才触发变化的节奏。']],
+    ['github.com/voltagent/awesome-design-md',['spec','配色 规范 设计系统','让第二张卡沿用第一张的规矩','把颜色按用途命名。比如标记和编号共用一种强调色，正文另用墨色。改一处就知道哪些地方应该跟着变。','先统一两张卡的标题，再选择圆角和墨色。观察一条规则能约束多少细节。','只借按用途命名的色板，字号和间距照旧。']],
+    ['testdino.com/blog/ai-visual-regression-testing',['diff','排版 验收 视觉回归','标题挪了几像素，能不能自动发现？','把改动前后的同一屏并排看。固定窗口宽度、字体和内容，先让动画停下来，才看得清哪一行挪了位置。','比较标题位置、颜色和缺图三种变化。先自己找一遍，再打开差异标红。','只借固定条件下的截图对比，先检查最窄一屏。']],
+    ['github.com/rain-dust/paper-vinyl',['vinyl','动效 触感 验收','哪一拍开始动？','先有一个看得见的接触点，再让下一件事发生。唱针碰到唱片，盘面旋转，纸景才开始依次立起来。','拖动进度条，检查唱针触碰之前纸景有没有提前立起。','只借接触后才触发变化的节奏。']],
     ['github.com/msradam/lokta',['ink','配色 材质 设计系统','一张纸上，红色该落在哪里？','纸色、墨色和强调色分工。先固定墨色，再看纸张冷暖会怎样影响同一枚红印。','先换纸色，再换印色。缩小画面，看最先读到的是题目还是编号。','只借纸、墨、印三种颜色的分工。']],
-    ['github.com/juandinella/microinteractions.dev',['motion','动效 触感 验收','慢放一次，找到生硬的那一帧','拆成进入、接触、离开三段。只改变进入曲线，比较匀速和加速下落的重量感。','慢放查接触点，再按原速度连试两次，看第二次操作有没有卡住。','只借慢放检查动作衔接的方法。']],
-    ['topinspo.design',['type','排版 词典 触感','写提示词前，先把感觉说清楚','觉得挤时，先分清是字行之间太近，还是文字贴着纸边。分别试一次行高和内边距。','一次只动一个值，看看哪一个解决了问题。','只用一个准确的词描述这轮改动。','构思交互']],
-    ['denotes.dev',['ink','配色 层级 验收','第一稿哪里抢了主角？','拿修改前后两稿对照，把颜色和布局分开判断。先让次要提示退到墨色，再决定是否需要改字号。','把印色调成墨色，看标题和图形谁先被注意到。','只借一次改一个变量的对照方式。','初稿自检']],
+    ['github.com/juandinella/microinteractions.dev',['micro','动效 触感 验收','书签按下以后，哪一帧应该填色？','先看按下时缩小多少，再看填色时刻，最后才是回弹。试着只放大回弹，观察它是否抢走注意力。','把时间线停在 28% 前后，再调节回弹，检查填色时刻是否稳定。','只借慢放检查动作衔接的方法。']],
+    ['topinspo.design',['vocab','排版 词典 触感','写提示词前，先把感觉说清楚','觉得挤时，先分清是条目挨得太近，还是文字贴着纸边。分别试一次条目间距和内边距。','一次只动一个值，看看哪一个解决了问题。','只用一个准确的词描述这轮改动。','构思交互']],
+    ['denotes.dev',['clean','配色 层级 验收','第一稿哪里抢了主角？','拿修改前后两稿对照，把颜色和布局分开判断。先去掉角标，再依次关掉渐变和投影，看看标题是否更明显。','关掉装饰后，再逐项加回来。只留下有作用的那一项。','只借一次改一个变量的对照方式。','初稿自检']],
     ['minimal.gallery',['type','排版 留白 层级','先看空白围出了什么形状','眯眼看首屏，找出最大的文字块、四边留白和对齐线。试着把相同的比例放到长一点的中文正文上。','慢慢加大页边空白，找到最后一行只剩一两个字的临界点。','只借页边与正文的比例，保留自己的字体。','确定版式']],
-    ['godly.website',['page','动效 排版 翻页','一场转场，视线追着什么走？','先找前后两幅画里都出现的东西。翻书时，书脊就是一个可以始终盯住的固定点。','把转场停在中段，遮住说明，看还能不能判断哪一页在动。','只借前后画面共享一个固定点的办法。','设计转场']],
+    ['godly.website',['reveal','动效 排版 翻页','一场转场，视线追着什么走？','先找前后两幅画里都出现的东西。将海报上的红日当作视觉锚点，画幅放大时让视线跟着它移动。','反复拖过 50%，比较连续移动和突然跳切的不同。','只借前后画面共享一个视觉锚点的办法。','设计转场']],
     ['animations.dev',['motion','动效 触感 缓动','用一样长的时间，做两种落印','时长决定动作占几拍，缓动决定哪一段最快。先固定时长再改曲线，观察碰到纸面之前的速度。','用匀速、加速各落一次，再试慢放。','只借下落时的加速度，松手后及时回位。','调校手感']]
   ]);
   function lesson(it) {
     let key = '';
     try { const u = new URL(it.url); key = (u.hostname.replace(/^www\./,'') + u.pathname.replace(/\/$/,'')).toLowerCase(); } catch {}
     const [lab,tags,question,how,test,idea,stage] = lessons.get(key) || [];
-    return {lab:lab || 'type',tags:[...new Set([tags,it.tags].filter(Boolean).join(' ').split(/[#,，、\s]+/).filter(Boolean))],
+    return {lab:lab || null,tags:[...new Set([tags,it.tags].filter(Boolean).join(' ').split(/[#,，、\s]+/).filter(Boolean))],
       question:question || '想把哪一点带进自己的作品？', how:it.how || how || it.takeaway || it.summary,
       test:it.test || test || '先改一处，用自己的内容再看一遍，检查原来喜欢的部分是否还在。',
       idea:idea || '',stage:it.stage || stage || ''};
@@ -948,16 +984,32 @@
 
   const exercise={
     page:'做一册可横向拖动的书，书脊固定，翻页时让纸逐渐弯曲，起止时铺平。',
+    spec:'为两个不同的内容卡共用一份 DESIGN.md。保持主题各异，统一选中的规则，再把两张卡并排验收。',
+    diff:'为同一手机视口做视觉回归测试。等字体就绪并冻结动画，用同一份数据截图，比较基准图和改后图，输出差异位置与像素数。禁止自动覆盖基准。',
+    vinyl:'用唱针接触盘面作为展开动作的触发点，先落针再展开。保留暂停和逐帧拖动。',
+    ink:'纸张和印章各用一个颜色变量。标题与正文用同一墨色，换纸色时保持不变。',
+    micro:'做一个可反复操作的收藏按钮，拆出按下、填色和回弹三段，用进度条检查每一帧。',
+    vocab:'只改变这一处间距，其他样式保持原样，检验效果。',
+    clean:'减少非必要的装饰，把修改前后的同一张活动卡并排验收。',
     type:'排一张有标题、两三行正文和落款的纸笺，用真实长短两段中文检查换行。',
-    motion:'做一个点按落印的动作。印章接触纸面才显出印迹，再松开回位。兼容减少动态效果。',
-    ink:'纸张和印章各用一个颜色变量。标题与正文用同一墨色，换纸色时保持不变。'
+    reveal:'做一段从图录缩略图进入整幅海报的转场，让同一轮太阳贯穿前后两幅画面。',
+    motion:'做一个点按落印的动作。印章接触纸面才显出印迹，再松开回位。兼容减少动态效果。'
   };
   const LABS = {
     page:['翻页','横向拖动书页。把弯度降到零，再试一次。',['翻到','%',0,100,34],['弯度','°',0,85,50]],
+    spec:['规范','勾选一条规则，观察右卡怎样跟左卡统一。下面的 DESIGN.md 也会跟着改。',['标题','',['各自','统一'],0,1],['圆角','',['各自','统一'],0,0],['墨色','',['各自','统一'],0,0]],
+    diff:['找差异','对比两张示例图。试着把标题移回 0 px，再看还有多少不同。',['偏移','px',-16,16,8],['改动','',['位置','颜色','缺图'],0,0]],
+    vinyl:['落针','按「落针播放」，拖动时间线停在接触前后。换个落针时刻，看看剩下的节奏。',['进度','%',0,100,62],['落针点','%',10,70,28]],
+    ink:['配色','点选纸色和印色。看同一种墨色放在不同纸上有什么变化。',['纸色','',['霜白','麦纸','青瓷','桃笺'],0,1],['印色','',['朱砂','松绿','群青','墨色'],0,0]],
+    micro:['收藏','点书签或拖动时间线，观察按下、填色和回弹。这里只试手感，不改变实际收藏。',['进度','%',0,100,56],['回弹','%',0,40,18]],
+    vocab:['选词','试着把「挤」说得更具体。点选术语，图中的红尺会标出它控制的距离。',['术语','',['内边距','条目间距','圆角'],0,0],['数值','px',2,28,14]],
+    clean:['做减法','分别关掉装饰，再切回原稿。哪一项对标题的干扰最大？',['渐变','',['关','开'],0,1],['阴影','',['关','开'],0,1],['角标','',['关','开'],0,1]],
     type:['排版','留意换行和落款。哪种间距读着最舒服？',['页边距','px',8,56,22],['行高','',1.1,2.4,1.7,0.05]],
-    ink:['配色','只动纸和印的颜色，留意正文的墨色。',['纸色','',['霜白','麦纸','青瓷','桃笺'],0,1],['印色','',['朱砂','松绿','群青','墨色'],0,0]],
+    reveal:['转场','拖动进度条展开画面。比较两种转场，注意红日的位置有没有突然跳动。',['进度','%',0,100,47],['锚点','',['连续','跳切'],0,0]],
     motion:['落印','按下「落印」，看看印迹在哪一拍出现。',['下落','ms',120,900,360,20],['缓动','',['匀速','加速','先快后慢'],0,1]]
   };
+  const titles={page:'纸页怎样弯起来',spec:'两张卡，一份规范',diff:'基准图和改后图差在哪',vinyl:'让唱针指挥纸景',ink:'试一组纸、墨、印',micro:'逐帧看收藏的手感',vocab:'把感觉换成 CSS 术语',clean:'给活动卡做减法',type:'找出一行字的留白',reveal:'从一枚小景到整张海报',motion:'比较三种下落曲线'};
+  const actions={vinyl:'落针播放',micro:'试一次收藏',reveal:'播放转场'};
   const papers = ['#fffdf5','#f6e8c9','#d9e8e3','#f8ded3'], inks = ['#b03924','#176354','#204b95','#192f47'];
   const stamp = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v23l-4 2M6 14h11M6 23l10-5M17 17l9-10 9 10M20 18h12M19 22h14v10H19z" stroke="currentColor" fill="none" stroke-width="2.3"/></svg>';
   // Project a strip of paper with constant arc length, rotating the local tangent along the sheet.
@@ -986,18 +1038,209 @@
     '<path fill="#55371a" opacity=".15" d="M180 59 L'+(edge[0]+z*.19)+' 64 v109 L180 171Z"/>'+strips.join('')+
     '<path d="M'+edge[0]+' '+edge[1]+'V'+edge[2]+'" stroke="#ad8e61" stroke-width="1.3"/></svg>';
   }
-  let mode, values, slow=false;
+  let mode, values, slow=false, frame=0, comparison=2;
   const defaults = name=>LABS[name].slice(2).map(x=>x[4]);
   const valueName = (spec,val)=>Array.isArray(spec[2]) ? spec[2][val] : val+spec[1];
   function specLine(){
+    if(mode==='diff' && values[1]!==0) return '找差异练习 · '+(values[1]===1?'标题换色':'太阳缺失');
     const [title,,...specs]=LABS[mode];
     return title+'练习 · '+specs.map((s,i)=>s[0]+' '+valueName(s,values[i])).join('，');
   }
+  const svgScene=(label,body)=>`<svg viewBox="0 0 360 198" role="img" aria-label="${label}">${body}</svg>`;
+  // Draw both frames locally and compare actual pixels, without a network or test runner.
+  function compareFrames(box,offset,kind){
+    const w=360,h=194;
+    function snapshot(changed){
+      const canvas=document.createElement('canvas');
+      canvas.width=w;canvas.height=h;
+      const c=canvas.getContext('2d',{willReadFrequently:true});
+      c.fillStyle='#f7eed9';c.fillRect(0,0,w,h);
+      c.fillStyle='#173c61';c.fillRect(15,15,125,164);
+      if(!changed||kind!==2){
+        c.fillStyle='#ed643e';c.beginPath();c.arc(77,75,34,0,2*Math.PI);c.fill();
+      }
+      for(let i=0;i<15;i++){
+        c.strokeStyle='#f7eed9';c.lineWidth=1.6;c.beginPath();
+        c.moveTo(16,100+i*4); c.bezierCurveTo(60,65+i*4,90,135+i*4,139,100+i*4);c.stroke();
+      }
+      c.fillStyle='#b03d27';c.font='12px monospace';c.fillText('VOL. 03   /   2026',160,45);
+      c.fillStyle=changed&&kind===1?'#b03d27':'#173c61';
+      c.font='bold 26px serif';c.fillText('海上日出',160,90+(changed&&kind===0?offset:0));
+      c.fillStyle='#173c61';c.fillRect(160,119,171,1);c.font='14px serif';c.fillText('冬日图录   ·   晨光篇',160,147);
+      return c.getImageData(0,0,w,h);
+    }
+    const before=snapshot(false),after=snapshot(true),out=document.createElement('canvas');
+    out.width=w;out.height=h;
+    const ctx=out.getContext('2d'),delta=ctx.createImageData(w,h);
+    let count=0;
+    for(let i=0;i<before.data.length;i+=4){
+      const a=before.data,b=after.data;
+      const changed=a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2];
+      if(changed) count++;
+      for(let j=0;j<3;j++) delta.data[i+j]=changed?[205,48,23][j]:Math.round(a[i+j]*.34+[166,165,158][j]);
+      delta.data[i+3]=255;
+    }
+    const label=['基准图','改后图','差异标红'][comparison];
+    out.setAttribute('aria-label',label+' · '+count+' 像素变化');
+    ctx.putImageData([before,after,delta][comparison],0,0);
+    box.replaceChildren(out);
+    $('readout').textContent=count?`变化 ${count.toLocaleString()} 像素 · ${(count*100/(w*h)).toFixed(2)}%`:'0 像素变化 · 两图一致';
+    return `本地示例 360 × 194 px · 逐像素比较。${count?'检查'+['标题基线','标题墨色','缺失的太阳'][kind]+'，核实后再更新基准。':'基准图与改后图一致。'}`;
+  }
+  function vinyl(a,b){
+    const t=Math.max(0,(a-b)/(100-b)),turn=285*t,angle=30*Math.max(0,1-a/b);
+    let rings='',folds='';
+    for(let i=32;i<79;i+=4) rings+=`<circle cx="157" cy="99" r="${i}" stroke="#49708a" fill="none" stroke-width=".8"/>`;
+    for(let i=0;i<12;i++){
+      const f=Math.min(1,Math.max(0,2*t-i/12)),rise=Math.sin(f*Math.PI/2)*34;
+      folds+=`<g transform="rotate(${i*30} 157 99)"><path d="M147 58l10 -${rise} 11 ${rise}Z" fill="#f8ecc8"/><path d="M157 58v-${rise}l11 ${rise}Z" fill="#d75534"/></g>`;
+    }
+    return svgScene('落针展开纸景',`<rect width="360" height="198" fill="#a1bfcc"/><rect x="32" y="8" width="296" height="182" rx="11" fill="#f3e3bc"/>
+      <circle cx="157" cy="99" r="84" fill="#102e49"/>${rings}<g transform="rotate(${turn} 157 99)">${folds}
+      <circle cx="157" cy="99" r="29" fill="#c5472c"/><path d="M144 84h26M144 88h26" stroke="#ffe7b5" stroke-width="2"/><circle cx="157" cy="99" r="5" fill="#ffedc5"/></g>
+      <g transform="rotate(${-angle} 289 42)"><path d="M289 42L255 94L227 110" stroke="#163551" stroke-width="7" fill="none"/><rect x="215" y="104" width="25" height="14" rx="2" transform="rotate(-28 227 110)" fill="#cc4e2c" stroke="#f7eed9"/></g>
+      <circle cx="289" cy="42" r="15" fill="#163551"/><circle cx="289" cy="42" r="7" fill="#a1bfcc"/><text x="278" y="166" font-size="12" fill="#163551" text-anchor="middle">${a<b?'待落针':'已接触'}</text>`);
+  }
+  function reveal(a,b){
+    const t=a/100, s=t*t*(3-2*t), cut=b?(t<.5?0:1):s;
+    return svgScene('画面展开时红日的位置',`<rect width="360" height="198" fill="#f2e5c5"/><text x="184" y="91" font-size="22" fill="#193c57">海上的一天</text><path d="M186 110h120m-120 8h90" stroke="#193c57"/>
+      <defs><clipPath id="windowClip"><rect x="${30-30*s}" y="${20-20*s}" width="${125+235*s}" height="${158+40*s}"/></clipPath></defs>
+      <g clip-path="url(#windowClip)"><rect width="360" height="198" fill="#9bc3d1"/><circle cx="${94+134*cut}" cy="${71+12*cut}" r="${24+28*cut}" fill="#c94c2b"/>
+      <path d="M0 150L70 94 114 126 195 91 280 146 355 101 360 198H0" fill="#183e5b"/>
+      ${Array.from({length:12},(_,i)=>`<path d="M0 ${140+i*5}q45 -12 90 0t90 0t90 0t90 0" stroke="#f2e5c5" stroke-width="2" fill="none"/>`).join('')}</g>`);
+  }
   function drawLab(){
-    const [a,b]=values, box=$('stage');
+    const [a,b,c]=values,box=$('stage');
     box.className=mode;
     const [,,...specs]=LABS[mode];
-    specs.forEach((s,i)=>$('val'+i).textContent=valueName(s,values[i]));
+    specs.forEach((s,i)=>{
+      const control=$('knob'+i);
+      if(control){
+        control.value=values[i];$('val'+i).textContent=valueName(s,values[i]);
+        control.closest('label').hidden=mode==='diff'&&b!==0&&i===0;
+      }
+    });
+    $('knobs').querySelectorAll('[data-choice]').forEach(btn=>btn.setAttribute('aria-pressed',values[+btn.dataset.n]===+btn.dataset.choice));
+    $('readout').textContent='';
+    let code;
+    if(mode==='diff'){
+      code=compareFrames(box,a,b);
+    }else if(mode==='spec'){
+      box.innerHTML=['山野','海岸'].map((name,i)=>`<div style="border-radius:${!i||b?4:26}px;color:${!i||c?'#173c61':'#a53a27'}"><div class="sampleArt"></div><small>VOL. 0${i+1}</small><strong style="font:${!i||a?'bold 22px var(--serif)':'14px var(--sans)'}">${name}图鉴</strong></div>`).join('');
+      code=['# DESIGN.md',a?'* 标题用 22px 粗体衬线字。':'',b?'* 卡片圆角统一为 4px。':'',c?'* 编号与标题共用墨蓝 #173c61。':'',!a&&!b&&!c?'尚未选定共用规则。':''].filter(Boolean).join('\n');
+    }else if(mode==='vinyl'){
+      box.innerHTML=vinyl(a,b);
+      code='唱针落下前保持纸片平放。接触后依次展开 12 片纸景，末帧完全展开。';
+    }else if(mode==='micro'){
+      const t=a/100, s=t<.28?1-.16*t/.28:t<.56?.84+(.16+b/100)*(t-.28)/.28:1+b/100*Math.pow((1-t)/.44,2);
+      const phase=t<.28?'按下':t<.56?'填色':'回弹';
+      box.innerHTML=`<button id="playMark" aria-label="重放收藏动作">${svgScene('收藏动作',`<rect width="360" height="198" fill="#173c61"/>
+        <g transform="translate(180 85) scale(${s})"><circle r="55" fill="#f9edcf"/><path d="M-17 -24H17V25L0 13 -17 25Z" fill="${a>=28?'#bd422c':'none'}" stroke="#bd422c" stroke-width="4" stroke-linejoin="round"/></g>
+        <g fill="#f9edcf" font-size="13" text-anchor="middle">${['按下','填色','回弹'].map((x,i)=>`<text x="${105+i*75}" y="178" opacity="${phase===x?1:.55}">${x}</text>`).join('')}</g>`)}</button>`;
+      code=`按下缩到 84%，在 28% 处填色，56% 时放大到 ${100+b}%，最后回到原大。`;
+    }else if(mode==='vocab'){
+      const prop=['padding','gap','border-radius'][a];
+      box.innerHTML=`<div class="example" style="padding:${!a?b:16}px;gap:${a===1?b:12}px;border-radius:${a===2?b:4}px"><div>01　湖边散步</div><div>02　山间小路</div>
+        <i style="${!a?'left:0;top:50%;width:'+b+'px;height:3px':a===1?'left:50%;top:calc(50% - '+b/2+'px);height:'+b+'px;width:3px':'top:0;right:0;width:'+b+'px;height:'+b+'px;background:none;border:3px solid #b83b22;border-width:3px 3px 0 0;border-radius:0 '+b+'px 0 0'}"></i></div>`;
+      code=`${prop}: ${b}px;  ${['内容到外框的距离','两行之间的空白','外框转角半径'][a]}`;
+    }else if(mode==='clean'){
+      box.innerHTML=`<div class="event" style="background:${a?'linear-gradient(125deg,#f2c7af,#d9caff,#9cced8)':'#f9edcf'};box-shadow:${b?'0 12px 22px #15345588, inset 0 0 0 3px #ffffff80':'none'}">${c?'<b>NEW</b>':''}<small>12.15　／　周二</small><strong>冬日版画展</strong><span>二层展厅　·　午后两点</span></div>`;
+      code='活动卡保留日期、标题与地点。'+['渐变','阴影','角标'].map((x,i)=>x+(values[i]?'开启':'关闭')).join('，')+'。';
+    }else if(mode==='reveal'){
+      box.innerHTML=reveal(a,b);
+      code=b?'在进度一半时切换红日位置，观察视线断点。':'让红日的中心与半径随展开进度连续变化。';
+    }else{
+      drawClassic(a,b,box);
+      return;
+    }
+    $('parameter').textContent=code;
+  }
+  function choiceGroup(s,i){
+    const [label,,choices]=s;
+    if(['spec','clean'].includes(mode))
+      return `<button class="toggle" data-flip="${i}" aria-pressed="${!!values[i]}">${label}</button>`;
+    return `<div class="pickRow" role="group" aria-label="${label}"><span>${label}</span>${choices.map((v,k)=>{
+      const swatch=mode==='ink'?`<i style="background:${(i?inks:papers)[k]}"></i>`:'';
+      return `<button data-n="${i}" data-choice="${k}">${swatch}${v}</button>`;
+    }).join('')}</div>`;
+  }
+  function chooseLab(name,custom){
+    stopPlaying();
+    mode=name;slow=false;comparison=2;
+    values=custom ? [...custom] : defaults(mode);
+    const [,hint,...specs]=LABS[mode];
+    $('labHint').textContent=hint;
+    $('labName').textContent=titles[mode];
+    $('motionActions').hidden=mode!=='motion';
+    $('slow').setAttribute('aria-pressed','false');
+    $('readout').hidden=mode!=='diff';
+    $('compareBar').hidden=mode!=='diff';
+    setComparison(2);
+    $('playAction').hidden=!actions[mode];
+    $('playAction').textContent=actions[mode]||'';
+    $('copySpec').hidden=mode!=='spec';
+    $('knobs').className=['spec','clean'].includes(mode)?'toggles':'';
+    $('knobs').innerHTML=specs.map((s,i)=>{
+      const [label,unit,min,max,start,step]=s;
+      if(Array.isArray(min)) return choiceGroup(s,i);
+      return `<label class="knob"><span>${label}</span><input id="knob${i}" type="range" min="${min}" max="${max}" step="${step||1}" value="${values[i]}" data-n="${i}"><output id="val${i}"></output></label>`;
+    }).join('');
+    $('feels').hidden=!FEEL.some(f=>f[2]===mode);
+    $('feelChoices').innerHTML=FEEL.map(([label,term,lab],i)=>lab===mode?`<button data-ex="${i}">${label}<small>${term}</small></button>`:'').join('');
+    drawLab();
+  }
+  function setComparison(n){
+    comparison=n;
+    for(const btn of $('compareBar').children) btn.setAttribute('aria-pressed',+btn.dataset.view===n);
+  }
+  function stopPlaying(){
+    cancelAnimationFrame(frame);
+    frame=0;
+    $('playAction').textContent=actions[mode]||'';
+  }
+  function playAction(){
+    if(frame){stopPlaying();$('playAction').textContent='继续播放';return;}
+    const duration={vinyl:2600,micro:1150,reveal:1800}[mode];
+    const start=performance.now()-($('playAction').textContent==='继续播放'?duration*values[0]/100:0);
+    if(!duration) return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+      values[0]=values[0]===100?0:100;drawLab();return;
+    }
+    $('playAction').textContent='暂停';
+    function step(now){
+      values[0]=Math.max(0,Math.min(100,Math.round((now-start)*100/duration)));
+      drawLab();
+      if(values[0]<100)frame=requestAnimationFrame(step);
+      else stopPlaying();
+    }
+    frame=requestAnimationFrame(step);
+  }
+  function bindLabs(){
+    $('compareBar').onclick=e=>{
+      const btn=e.target.closest('[data-view]');
+      if(btn){setComparison(+btn.dataset.view);drawLab();}
+    };
+    $('playAction').onclick=playAction;
+    $('stage').onclick=e=>{if(e.target.closest('#playMark')) playAction();};
+    $('copySpec').onclick=()=>copyText($('parameter').textContent,'已复制 DESIGN.md');
+    $('knobs').oninput=e=>{
+      stopPlaying();values[+e.target.dataset.n]=Number(e.target.value);drawLab();
+    };
+    $('knobs').onclick=e=>{
+      const btn=e.target.closest('button');
+      if(!btn)return;
+      stopPlaying();
+      if(btn.hasAttribute('data-flip')){
+        const i=+btn.dataset.flip;values[i]=1-values[i];
+        btn.setAttribute('aria-pressed',!!values[i]);
+      }else{
+        values[+btn.dataset.n]=+btn.dataset.choice;
+        if(mode==='diff') setComparison(2);
+      }
+      drawLab();
+    };
+  }
+  function drawClassic(a,b,box){
     let code;
     if(mode==='page'){
       box.innerHTML=paper(a,b);
@@ -1005,24 +1248,15 @@
     }else if(mode==='motion'){
       box.innerHTML='<div class="block"></div><div class="mark">'+stamp+'</div>';
       code='animation-duration: '+a+'ms; animation-timing-function: '+['linear','ease-in','ease-out'][b]+';';
+    }else if(mode==='type'){
+      box.innerHTML='<div class="edition" style="padding-inline:'+a+'px"><div class="row split"><small>FIELD NOTES</small><small>№ 06</small></div><strong>听见风的形状</strong><div class="reed"></div><p style="line-height:'+b+'">风吹过芦苇，细长的影子扫过白墙。午后两点，还能听见远处驶过的电车。</p><small>十二月　河岸</small></div>';
+      code='padding-inline: '+a+'px;  line-height: '+b+';';
     }else{
-      const ink=mode==='ink', margin=ink?24:a, height=ink?1.7:b;
-      box.innerHTML='<div class="proof" style="padding:21px '+margin+'px;background:'+(ink?papers[a]:papers[1])+';--seal:'+(ink?inks[b]:inks[0])+'"><div class="row split"><strong>山间来信</strong>'+stamp+'</div><p style="line-height:'+height+'">沿着石阶走到尽头，风把一片松针吹进了书里。我合上书，带走一点山里的秋天。</p><small>拾艺录　／　习作 01</small></div>';
-      code=ink?'--paper: '+papers[a]+';  --seal: '+inks[b]+';':'padding-inline: '+a+'px;  line-height: '+b+';';
+      const margin=24, height=1.7;
+      box.innerHTML='<div class="proof" style="padding:21px '+margin+'px;background:'+papers[a]+';--seal:'+inks[b]+'"><div class="row split"><strong>山间来信</strong>'+stamp+'</div><p style="line-height:'+height+'">沿着石阶走到尽头，风把一片松针吹进了书里。我合上书，带走一点山里的秋天。</p><small>拾艺录　／　习作 01</small></div>';
+      code='--paper: '+papers[a]+';  --seal: '+inks[b]+';';
     }
     $('parameter').textContent=code;
-  }
-  function chooseLab(name,custom){
-    mode=name; values=custom ? [...custom] : defaults(mode);
-    const [,hint,...specs]=LABS[mode];
-    $('labHint').textContent=hint;
-    $('motionActions').hidden=mode!=='motion';
-    for(const btn of $('labList').children) btn.setAttribute('aria-pressed',btn.dataset.mode===name);
-    $('knobs').innerHTML=specs.map(([label,unit,min,max,start,step],i)=>{
-      const choices=Array.isArray(min);
-      return '<label class="knob"><span>'+label+'</span><input type="range" min="'+(choices?0:min)+'" max="'+(choices?min.length-1:max)+'" step="'+(step||1)+'" value="'+values[i]+'" data-n="'+i+'"><output id="val'+i+'"></output></label>';
-    }).join('');
-    drawLab();
   }
   function dropSeal(){
     const d=values[0]*(slow?3:1);
@@ -1044,7 +1278,6 @@
     ['转场太快','进度 · progress','page',[12,55],'用手指沿书页横向来回拖动，检查中段有没有断开的瞬间。']
   ];
   function attachExamples(){
-    $('feelChoices').innerHTML=FEEL.map(([label,term],i)=>'<button data-ex="'+i+'">'+label+'<small>'+term+'</small></button>').join('');
     $('feelChoices').onclick=e=>{
       const btn=e.target.closest('button');
       if(!btn) return;
@@ -1073,6 +1306,7 @@
   const notes=new Map(Object.entries(readStore(NOTES,{}) || {}));
   let picked=null;
   function switchPane(name){
+    if(frame) stopPlaying();
     for(const b of $('reading').children){
       b.setAttribute('aria-pressed',b.dataset.pane===name);
       $(b.dataset.pane).hidden=b.dataset.pane!==name;
@@ -1080,6 +1314,7 @@
     detail.scrollTop=0;
   }
   function openLesson(it,pane){
+    clearTimeout(toastTimer); $('toast').textContent='';
     const l=lesson(it);
     $('question').textContent=l.question;
     $('mechanism').textContent=l.how;
@@ -1094,12 +1329,16 @@
     picked=entry.sample || null;
     renderPicked();
     $('feels').open=false;
-    chooseLab(picked?.mode||l.lab,picked?.values);
+    stopPlaying();
+    $('reading').querySelector('[data-pane="practice"]').hidden=!l.lab;
+    if(l.lab) chooseLab(l.lab,picked?.mode===l.lab ? picked.values : null);
+    else if(pane==='practice') pane='journal';
     switchPane(pane);
   }
   function renderPicked(){
     $('pickedLab').hidden=!picked;
-    $('pickedLab').firstElementChild.textContent=picked?.spec || '';
+    const previous=picked && picked.mode!==lesson(state.current).lab;
+    $('pickedLab').firstElementChild.textContent=(previous?'旧版练习 · ':'')+(picked?.spec || '');
   }
   function capture(){
     const it=state.current;
@@ -1122,7 +1361,7 @@
       e.sample?.spec,e.sample?.code,e.result && '试后记录：'+e.result].filter(Boolean);
   }
   function briefText(e){
-    return [...describe(e),e.sample && e.idea!==exercise[e.sample.mode] ? exercise[e.sample.mode] : '', '先做一个手机上能操作的小样，保留其他已确认的设计。','参考 · '+e.title,e.url].filter(Boolean).join('\n');
+    return [...describe(e),e.sample && e.sample.mode===lesson(e).lab && e.idea!==exercise[e.sample.mode] ? exercise[e.sample.mode] : '', '先做一个手机上能操作的小样，保留其他已确认的设计。','参考 · '+e.title,e.url].filter(Boolean).join('\n');
   }
   function getSample(){return {mode,values:[...values],spec:specLine(),code:$('parameter').textContent};}
   function download(name,content,type){
@@ -1141,9 +1380,7 @@
   }
   function bindStudy(){
     $('reading').onclick=e=>{if(e.target.dataset.pane) switchPane(e.target.dataset.pane);};
-    $('labList').innerHTML=Object.entries(LABS).map(([k,[name]])=>'<button data-mode="'+k+'">'+name+'</button>').join('');
-    $('labList').onclick=e=>{if(e.target.dataset.mode) chooseLab(e.target.dataset.mode);};
-    $('knobs').oninput=e=>{ values[e.target.dataset.n]=Number(e.target.value);drawLab(); };
+    bindLabs();
     $('doDrop').onclick=dropSeal;
     $('slow').onclick=()=>{slow=!slow;$('slow').setAttribute('aria-pressed',slow);dropSeal();};
     $('restoreLab').onclick=()=>chooseLab(mode);
@@ -1237,6 +1474,7 @@
       };
     }
     detail.onclose = () => {
+      stopPlaying();
       const key = itemKey(state.current);
       shown = Math.max(shown, pos+1);
       render();
