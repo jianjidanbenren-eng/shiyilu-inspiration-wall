@@ -45,6 +45,7 @@ flowchart LR
 
 | 日期 | 更新内容 | 
 | ----- | ----- | 
+| 2026-12-15 | 升级为红蓝画廊风瀑布流并开启 Google 表格公开只读实时同步；扩充「设计网站」与「Vibe Coding」分类（累计收录 11 条，新增 `paper-vinyl`、`lokta`、`microinteractions.dev`、Topinspo、Denotes、Minimal Gallery、Godly、`animations.dev`）；新增四层项目拆解技能 `skills/project-dissection/SKILL.md`；定时推送与日期统一按北京时间 10:00 执行。 | 
 | 2026-12-14 | 初始化仓库与 GitHub Pages；接入「每日设计灵感库」6 列数据源，收录首批 3 条项目（`leafthrough`、`awesome-design-md`、Playwright 视觉回归工作流）。 | 
 
 ## 带走什么，从哪里开始
@@ -53,6 +54,7 @@ flowchart LR
 | ----- | ----- | 
 | `index.html` | 单文件静态灵感墙网页，自带分类筛选、搜索、收藏、复制链接、JSON 备份与数据源设置抽屉。 | 
 | `每日设计灵感库`（Google Sheet） | 6 列标准数据表（`日期`、`分类`、`项目名`、`链接`、`一句话亮点`、`可复用启发`），作为网页的实时只读数据源。 | 
+| `skills/project-dissection/SKILL.md` | 四层项目与网站拆解 Agent Skill（骨架 / 皮囊 / 手感 / 机制），用于提炼交互词汇、反模式与可复用规则。 | 
 | `README.md` | 项目手记、架构说明与自部署步骤。 | 
 
 ## 部署自己的灵感墙
