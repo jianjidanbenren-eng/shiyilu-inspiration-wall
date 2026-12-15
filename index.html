@@ -933,7 +933,7 @@
   "use strict";
 
   var DEFAULT_CSV_URL = "https://docs.google.com/spreadsheets/d/1UTyOax-PXlEMWOb2vPI5wsPgSPchDcqwWyFd2SoRiC0/export?format=csv&gid=0";
-  var STORAGE_ITEMS = "shiyilu_pin_items_v2";
+  var STORAGE_ITEMS = "shiyilu_pin_items_v3";
   var STORAGE_SAVES = "shiyilu_pin_saves_v2";
   var STORAGE_CSV   = "shiyilu_pin_csv_v2";
   var STORAGE_SYNC  = "shiyilu_pin_sync_v2";
@@ -951,6 +951,33 @@
   ];
 
   var SEED_ITEMS = [
+    {
+      date: "2026-12-14",
+      category: "3D 工艺",
+      title: "Rain-dust/paper-vinyl",
+      url: "https://github.com/Rain-dust/paper-vinyl",
+      summary: "用纯 Three.js 制作的「唱片折纸」微缩世界 Agent Skill（v4.2.0），唱针落槽后盘面地形与建筑随旋转依次展开，并自带多角度抽帧验收与带声成片导出流程。",
+      takeaway: "1. 借鉴其 sample_frames.py 按固定时刻与多偏航角（如 -25°/0°/25°）自动抽帧对比的验收思路，补强 Three.js 自动化视觉检查脚本，专查翻页遮挡与材质高光；2. 学习用具体实物接触（落针、触水）承接动画重拍的节奏控制，提升 3D 翻页与书签夹交互的物理触感。",
+      image: ""
+    },
+    {
+      date: "2026-12-14",
+      category: "审美与排版",
+      title: "msradam/lokta",
+      url: "https://github.com/msradam/lokta",
+      summary: "以暖纸材质与茜草红、靛蓝等天然染料为底色的编辑风开源设计系统，全套自托管字体且全角色通过 WCAG 2.2 AA，用双层 Token 与 6 个限幅调节旋钮稳控全局视觉。",
+      takeaway: "1. 参照其 Primitives 原始色板与 Semantic 语义层分离加限幅旋钮的架构，将红蓝主色与纸感底色收束为少量可控变量；2. 借鉴 lokta-motion.css 仅设 5 个扁平动效原语并持久化减少动效偏好的克制写法，统一离线单文件 HTML 的交互手感。",
+      image: ""
+    },
+    {
+      date: "2026-12-14",
+      category: "工作流",
+      title: "juandinella/microinteractions.dev",
+      url: "https://github.com/juandinella/microinteractions.dev",
+      summary: "支持慢动作拆解的轻量 UI 微交互研究库，每个案例附带时序参数、缓动曲线、无障碍说明与原生 CSS/Tailwind 源码，并提供 Agent Skill 与 /llms.txt 接口供编程 Agent 直接检索复用。",
+      takeaway: "1. 效仿其为每个微交互配「慢动作检视器 + 时序与缓动注释」的做法，在个人组件沉淀时把阻尼参数与键盘可达性写进同页说明，减少跨项目调参成本；2. 学习其通过 /llms.txt 与 Markdown 端点暴露规范文档的方式，让个人 DESIGN.md 更容易被 AI 编程工具准确读取并校验。",
+      image: ""
+    },
     {
       date: "2026-12-14",
       category: "3D 工艺",
