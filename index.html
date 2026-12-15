@@ -278,6 +278,77 @@
   .edition p {margin:12px 0}
   .edition .row {padding-bottom:6px;border-bottom:1px solid}
   .reed {height:50px;background:linear-gradient(150deg,transparent 42%,#333b33 42% 60%,transparent 60%),repeating-linear-gradient(113deg,#343f32 0 1px,#d4d7d0 1px 6px)}
+
+  /* Editorial card system: each project has its own reading rhythm. */
+  .wall:not(.list) { align-items:stretch; gap:22px; }
+  .wall:not(.list) .pin { overflow:hidden; border-radius:10px; border-color:#182e441c; box-shadow:0 2px 7px #182e4408; }
+  .cover { transition:background .25s ease; }
+  .cover svg { transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+  .pin:hover .cover svg { transform:scale(1.035); }
+  .cover-rail { position:absolute; z-index:2; top:12px; left:13px; right:62px; display:flex; align-items:center; justify-content:space-between; gap:8px; pointer-events:none; font:10px/1 var(--mono); letter-spacing:.11em; color:#fff9e9; }
+  .cover-rail span,.cover-rail b { background:#182e44c9; padding:5px 7px; border:1px solid #fff9e94d; border-radius:2px; box-shadow:0 1px 5px #172d4330; }
+  .cover-rail i { font-style:normal; opacity:.65; padding:0 3px; }
+  .cover-rail b { flex:none; font-weight:500; }
+  .open { display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+  .open small { color:var(--quiet); font:10px/1.2 var(--mono); letter-spacing:.07em; }
+  .open small i { font-style:normal; color:var(--red); padding:0 3px; }
+  .cover-label { position:absolute; z-index:2; left:14px; bottom:12px; padding:4px 7px; background:#fff8e8e8; color:var(--ink); font:9px/1.2 var(--mono); letter-spacing:.09em; border:1px solid #fff9e9a8; pointer-events:none; }
+  .card-prompt { display:grid; gap:3px; margin:2px 0 10px; padding:10px 12px; background:#f2efe6; border-left:2px solid var(--red); }
+  .card-prompt span { color:var(--red); font:10px/1.2 var(--mono); letter-spacing:.12em; }
+  .card-prompt strong { font:600 15px/1.45 var(--serif); color:var(--ink); }
+  .pin--folio { grid-column:span 2; }
+  .pin--folio .cover { aspect-ratio:2.85; }
+  .pin--folio .caption { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(220px,.95fr); column-gap:22px; align-items:start; padding:17px 22px 12px; }
+  .pin--folio .meta,.pin--folio .foot { grid-column:1/-1; }
+  .pin--folio h3 { grid-column:1; grid-row:2; font-size:24px; }
+  .pin--folio .card-prompt { grid-column:2; grid-row:2; align-self:stretch; margin:4px 0 10px; border-left:0; border-top:2px solid var(--red); background:transparent; padding:10px 0 0; }
+  .pin--folio .description { grid-column:1; grid-row:3; margin-bottom:10px; }
+  .pin--system .cover { aspect-ratio:1.9; }
+  .pin--system .caption { background:linear-gradient(90deg,#fffef9 0 76%,#f0eee5 76%); }
+  .pin--system .card-prompt { background:#e9eee9; border-left-color:var(--ink); }
+  .pin--compare .cover { aspect-ratio:2.35; }
+  .pin--compare .cover::after { content:'BASELINE  /  CURRENT  /  DIFF'; position:absolute; z-index:1; right:14px; bottom:12px; color:#fff8e9; font:9px var(--mono); letter-spacing:.1em; opacity:.9; }
+  .pin--compare .caption { background:#eef1f1; }
+  .pin--compare .card-prompt { background:#e1e9e9; border-left:3px solid var(--ink); }
+  .pin--object .cover { aspect-ratio:1.52; }
+  .pin--object .caption { background:#f1f3ee; }
+  .pin--object .card-prompt { display:flex; align-items:baseline; gap:10px; border:1px solid #d8dfd8; border-radius:30px; background:transparent; padding:8px 12px; }
+  .pin--object .card-prompt strong { font-size:14px; }
+  .pin--palette .cover,.pin--type .cover { aspect-ratio:1.58; }
+  .pin--palette .caption,.pin--type .caption { background:#fbf2df; }
+  .pin--palette .card-prompt,.pin--type .card-prompt { border:0; border-top:1px solid #cbbd9e; border-bottom:1px solid #cbbd9e; background:transparent; padding:9px 0; }
+  .pin--palette .card-prompt strong,.pin--type .card-prompt strong { font-size:17px; }
+  .pin--motion .cover,.pin--timing .cover { aspect-ratio:2.05; }
+  .pin--motion .caption,.pin--timing .caption { background:#edf2f2; }
+  .pin--motion .card-prompt,.pin--timing .card-prompt { border-left:2px dashed #527d88; background:#e4ecec; }
+  .pin--vocabulary .cover,.pin--editorial .cover,.pin--gallery .cover { aspect-ratio:1.9; }
+  .pin--vocabulary .card-prompt,.pin--editorial .card-prompt,.pin--gallery .card-prompt { background:#f4eee4; border-left-color:#173c61; }
+  .pin--note .cover { aspect-ratio:2.0; }
+  .list .pin { grid-column:auto; overflow:visible; }
+  .list .cover { aspect-ratio:1.6; }
+  .list .card-prompt { display:none; }
+  @media(max-width:1030px) {
+    .pin--folio { grid-column:span 2; }
+  }
+  @media(max-width:760px) {
+    .pin--folio .caption { grid-template-columns:minmax(0,1fr) minmax(160px,.9fr); }
+    .pin--folio h3 { font-size:21px; }
+  }
+  @media(max-width:600px) {
+    .wall:not(.list) { gap:16px; }
+    .wall:not(.list) .pin--folio { grid-column:auto; }
+    .pin--folio .cover { aspect-ratio:2.05; }
+    .pin--folio .caption { display:flex; padding:14px 16px 9px; }
+    .pin--folio .card-prompt { margin:2px 0 10px; border-left:2px solid var(--red); border-top:0; background:#f2efe6; padding:9px 11px; }
+    .pin--folio h3 { font-size:20px; }
+    .pin--object .cover,.pin--palette .cover,.pin--type .cover { aspect-ratio:1.9; }
+    .pin--compare .cover,.pin--motion .cover,.pin--timing .cover { aspect-ratio:2.0; }
+    .cover-rail { top:9px; left:10px; right:58px; font-size:9px; }
+    .cover-label { left:10px; bottom:9px; font-size:8px; }
+    .card-prompt { margin-bottom:8px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .cover svg { transition:none !important; } }
+
 </style>
 </head>
 <body>
@@ -797,6 +868,15 @@
     }
   }
 
+  const CARD_STYLES = {
+    page:'folio', spec:'system', diff:'compare', vinyl:'object', ink:'palette',
+    micro:'motion', vocab:'vocabulary', clean:'editorial', type:'type', reveal:'gallery', motion:'timing'
+  };
+  const CARD_LABELS = {
+    folio:'PAPER / MOTION', system:'DESIGN SYSTEM', compare:'VISUAL QA', object:'OBJECT STUDY',
+    palette:'PAPER & INK', motion:'MICRO INTERACTION', vocabulary:'DESIGN VOCAB',
+    editorial:'ART DIRECTION', type:'TYPE SPECIMEN', gallery:'MOTION STUDY', timing:'TIMING NOTES', note:'FIELD NOTES'
+  };
   function card(it, i) {
     const board = savedBoard(it);
     const l=lesson(it), entry=notes.get(itemKey(it));
@@ -804,12 +884,23 @@
     const text = note || (state.view==='saved' && entry && (entry.idea||entry.sample?.spec)) || it.how || it.summary || l.how || it.takeaway;
     const label = (board ? '取消收藏 ' : '收藏 ') + it.title;
     const url = safeUrl(it.url);
-    return `<article class="pin" data-index="${i}">
-      <div class="cover">${coverMarkup(it, false)}</div>
+    const style = CARD_STYLES[l.lab] || 'note';
+    const serial = String(hashStr(itemKey(it)) % 89 + 11).padStart(2,'0');
+    const prompt = l.question || '想把哪一点带进自己的作品？';
+    const repo = /^https?:\/\/github\.com\//i.test(url) ? String(it.title || '').match(/^([^/]+)\/(.+)$/) : null;
+    const titleMain = repo ? repo[2] : it.title;
+    const titleOwner = repo ? repo[1] : '';
+    return `<article class="pin pin--${style}" data-index="${i}" data-style="${style}">
+      <div class="cover cover--${style}">
+        ${coverMarkup(it, false)}
+        <div class="cover-rail"><span>SHIYILU <i>/</i> FIELD NOTE</span><b>№ ${serial}</b></div>
+        <span class="cover-label">${CARD_LABELS[style] || CARD_LABELS.note}</span>
+      </div>
       <div class="caption">
         <div class="meta row"><span>${esc(l.stage || it.category)}</span><time>${esc(it.date)}</time></div>
-        <h3><button class="open">${esc(it.title)}</button></h3>
+        <h3><button class="open">${esc(titleMain)}${titleOwner ? `<small>${esc(titleOwner)} <i>/</i> GitHub</small>` : ''}</button></h3>
         <button class="save-btn" aria-label="${esc(label)}" aria-pressed="${!!board}" title="${esc(board || '收藏')}">${bookmarkIcon}</button>
+        <div class="card-prompt"><span>拆解问题</span><strong>${esc(prompt)}</strong></div>
         <p class="description">${note ? '<span class="tagline">可复用启发</span>' : ''}${esc(text)}</p>
         <div class="row foot">
           ${url ? `<a class="source-pill" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(domainOf(url))}</span>${arrowIcon}</a>` : ''}
