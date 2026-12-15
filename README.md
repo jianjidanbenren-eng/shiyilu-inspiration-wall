@@ -43,10 +43,11 @@ flowchart LR
 
 ## 最近更新
 
-| 日期 | 更新内容 | 
-| ----- | ----- | 
-| 2026-12-15 | 升级为红蓝画廊风瀑布流并开启 Google 表格公开只读实时同步；扩充「设计网站」与「Vibe Coding」分类（累计收录 11 条，新增 `paper-vinyl`、`lokta`、`microinteractions.dev`、Topinspo、Denotes、Minimal Gallery、Godly、`animations.dev`）；新增四层项目拆解技能 `skills/project-dissection/SKILL.md`；定时推送与日期统一按北京时间 10:00 执行。 | 
-| 2026-12-14 | 初始化仓库与 GitHub Pages；接入「每日设计灵感库」6 列数据源，收录首批 3 条项目（`leafthrough`、`awesome-design-md`、Playwright 视觉回归工作流）。 | 
+<!-- RECENT_UPDATES_START -->
+| 日期 | 同步收录内容 |
+| ----- | ----- |
+| 2026-12-15 | 收录 11 条（Vibe Coding / 设计网站 / 工作流 / 审美与排版 / 3D 工艺 / 设计系统）：[animations.dev](https://animations.dev/)、[Godly](https://godly.website/)、[Minimal Gallery](https://minimal.gallery/)、[Denotes (Design Engineer Notes)](https://denotes.dev)、[Topinspo](https://topinspo.design)、[juandinella/microinteractions.dev](https://github.com/juandinella/microinteractions.dev)、[msradam/lokta](https://github.com/msradam/lokta)、[Rain-dust/paper-vinyl](https://github.com/Rain-dust/paper-vinyl)、[Playwright 1.59–1.62 + Argos 视觉回归](https://testdino.com/blog/ai-visual-regression-testing)、[VoltAgent/awesome-design-md](https://github.com/voltagent/awesome-design-md)、[dmtrbrl/leafthrough](https://github.com/dmtrbrl/leafthrough) |
+<!-- RECENT_UPDATES_END -->
 
 ## 带走什么，从哪里开始
 
