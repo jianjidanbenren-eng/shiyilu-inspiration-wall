@@ -167,6 +167,87 @@
   @media(max-width:760px) {
     #mobileStatus { display:block; font-size:12px; margin-left:auto; color:var(--quiet) }
   }
+  .try,.smallLink,#restoreLab,#exportStudy {font-size:13px;color:var(--red);min-height:36px;font-weight:600}
+  .try {margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:5px}
+  .try svg {width:15px;height:15px}
+  .foot .try+.icon {margin-left:2px}
+  .list .foot .try {margin-left:12px}
+  #reading {border-bottom:1px solid var(--line);gap:22px}
+  #reading button {height:40px;border-bottom:2px solid transparent;color:var(--quiet)}
+  #reading [aria-pressed=true] {color:var(--red);border-color:currentColor;font-weight:bold}
+  .sheet {display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+  .sheet h3 {margin:0}
+  #study p {line-height:1.8}
+  .testLine {background:#f5efe2;padding:12px 14px;border-left:2px solid var(--red)}
+  .testLine b {color:var(--red);margin-right:5px}
+  .sheet summary {cursor:pointer;color:var(--quiet);font-size:14px;padding:6px 0}
+  .sheet details p {margin:8px 0}
+  #journal label {font-size:14px;font-weight:600}
+  #journal input,#journal textarea {display:block;margin-top:6px;width:100%;font:16px/1.55 var(--sans);color:var(--ink);resize:vertical;border:1px solid var(--line);border-radius:6px;padding:9px;background:white}
+  #journal #suggest {justify-self:start;margin-top:-10px}
+  #boardSelector {border-top:1px solid var(--line);padding-top:15px}
+  #labList {gap:4px;font-size:14px;background:var(--soft);padding:3px;border-radius:8px}
+  #labList button {height:36px;flex:1;border-radius:5px}
+  #labList [aria-pressed=true],#slow[aria-pressed=true] {color:white;background:var(--ink)}
+  #stage {border-radius:9px;overflow:hidden;background:#b3c7cc}
+  #stage svg {width:100%}
+  #stage.type,#stage.ink {padding:16px}
+  .proof {margin:auto;max-width:320px;box-shadow:0 3px 6px #13274226;font:16px var(--serif);color:#192f47}
+  .proof strong {font-size:22px;letter-spacing:.08em}
+  .proof svg {width:28px!important;transform:rotate(-6deg)}
+  .proof svg,.proof small {color:var(--seal)}
+  .proof p {margin:12px 0}
+  .proof small {font-size:12px;letter-spacing:.09em}
+  #stage.motion {height:206px;position:relative;background:linear-gradient(#173c61 68%,#f6e8c9 68%)}
+  .block {position:absolute;width:65px;height:57px;left:calc(50% - 32px);top:32px;background:linear-gradient(90deg,#b45938,#dc7748 16%,#b54022 16% 76%,#91311e 76%);border-radius:6px 6px 1px 1px;border-bottom:5px solid #71281e;z-index:1}
+  .block:before {content:'';position:absolute;bottom:100%;height:23px;left:17px;width:31px;background:#e7b46b;border-radius:15px 15px 0 0}
+  .mark {position:absolute;left:calc(50% - 30px);top:144px;width:60px;color:var(--red);opacity:0;transform:scaleY(.85)}
+  @keyframes drop {from{transform:translateY(0)}to{transform:translateY(85px)}}
+  @keyframes lift {from{transform:translateY(85px)}to{transform:translateY(0)}}
+  @keyframes inkIn {to{opacity:1}}
+  .knob {display:grid;grid-template-columns:54px 1fr 68px;gap:6px;align-items:center;font-size:14px}
+  .knob input {height:38px;accent-color:var(--red);width:100%;margin:0;cursor:pointer}
+  .knob output {text-align:right;color:var(--red);font:13px var(--mono)}
+  #parameter {background:var(--soft);border-radius:6px;padding:10px;font:13px/1.6 var(--mono)}
+  #exportStudy {margin-left:auto}
+  .foot .board {max-width:50px;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+  #modalMeta {min-width:0;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media(max-width:450px){
+    .mast .frame {gap:10px}
+    nav {gap:13px}
+    .dialog-top {padding-inline:12px}
+    #modalTitle {font-size:22px}
+    .controls:has(#exportStudy:not([hidden])) #mobileStatus {display:none}
+    .controls:has(#exportStudy:not([hidden])) h1 {font-size:23px}
+  }
+  @media(max-width:370px){
+    nav {gap:9px;font-size:13px}
+    .mast .frame {gap:7px}
+    .brand {font-size:17px;gap:4px}
+    .seal {width:23px}
+    .mast .icon {width:32px}
+    .pill,.board-pill {font-size:13px;padding:0 10px}
+    #resultCount {font-size:12px}
+  }
+  #stage.page {touch-action:pan-y;cursor:grab;user-select:none}
+  #stage.page:active {cursor:grabbing}
+  #feels {border-top:1px solid var(--line);padding-top:4px}
+  #feelChoices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #feelChoices button {font-size:14px;text-align:left;padding:8px;background:var(--paper);border-radius:6px}
+  #feelChoices small {display:block;color:var(--quiet);font-size:12px}
+  .rail button:focus-visible {outline-offset:0}
+  .pin .foot .try {min-height:42px}
+  .pin .foot .icon {flex-shrink:0}
+  .pin .foot .board {margin-left:2px}
+  .panel .sheet #labHint {font-size:14px}
+  #study #topicLinks button {padding:0 4px}
+  #detailModal {height:min(850px,90dvh)}
+  #practice {align-content:start}
+  @media(max-width:365px){
+    #resultCount {white-space:normal}
+    #modalMeta {max-width:35%}
+    .mast .frame {padding:0 10px}
+  }
 </style>
 </head>
 <body>
@@ -182,6 +263,7 @@
       </button>
       <nav aria-label="主视图">
         <button id="tabExplore" aria-pressed="true">探索</button>
+        <button id="tabRefs" aria-pressed="false">参考站</button>
         <button id="tabSaved" aria-pressed="false">我的画板</button>
       </nav>
       <div class="row spacer">
@@ -196,10 +278,11 @@
       <h1 id="pageTitle">每日灵感</h1>
       <span id="resultCount" role="status"></span>
       <span id="mobileStatus"></span>
+      <button id="exportStudy" hidden>导出手记 ↓</button>
       <div class="row tools">
         <div class="search row">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg>
-          <input type="search" placeholder="搜项目、工艺或启发" aria-label="搜索灵感" id="searchInput">
+          <input type="search" placeholder="搜项目、手感或手记" aria-label="搜索灵感" id="searchInput">
           <button class="icon" id="clearSearchBtn" hidden aria-label="清空搜索"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
         </div>
         <div class="row switch" role="group" aria-label="浏览方式">
@@ -225,13 +308,13 @@
       </div>
       <input id="csvUrlInput" type="url" placeholder="https://…" required autocomplete="off">
       <p id="sourceError" role="alert" hidden></p>
-      <p>使用允许公开读取的 HTTPS 链接。表头依次为日期、分类、项目名、链接、一句话亮点、可复用启发。可选第七列「封面图」。</p>
+      <p>使用允许公开读取的 HTTPS 链接。表头依次为日期、分类、项目名、链接、一句话亮点、可复用启发。可选「封面图」「元素标签」「核心机制」「验收方法」「适用阶段」。有适用阶段的条目归入参考站。</p>
       <div class="row wrap">
         <button id="saveCsvBtn" class="pill red">保存并同步</button>
         <button id="resetCsvBtn" type="button" class="pill">恢复默认</button>
         <a class="muted" href="https://docs.google.com/spreadsheets/d/1UTyOax-PXlEMWOb2vPI5wsPgSPchDcqwWyFd2SoRiC0/edit" target="_blank" rel="noopener noreferrer">查看默认表格 ↗</a>
       </div>
-      <p>成功读取后才切换数据源。收藏保存在当前浏览器，导出内容仅含当前列表的数据，不含画板分组。</p>
+      <p>成功读取后才切换数据源。收藏和手记只存本机。条目 JSON 只包含当前数据源；可在「我的画板」导出筛选后的手记和分组。</p>
       <div class="row"><button id="exportJsonBtn" type="button" class="pill">导出全部条目 JSON</button></div>
     </form>
   </dialog>
@@ -246,13 +329,56 @@
       </div>
     </div>
     <div class="panel">
-      <div class="cover" id="modalVisual"></div>
       <h2 id="modalTitle"></h2>
-      <p id="modalSummary"></p>
+      <div class="rail row" id="reading" role="group" aria-label="阅读与练习">
+        <button data-pane="study">拆解</button><button data-pane="practice">动手试</button><button data-pane="journal">只借一点</button>
+      </div>
+      <section id="study" class="sheet">
+        <div class="cover" id="modalVisual"></div>
+        <div id="topicLinks" class="row wrap"></div>
+        <h3 id="question"></h3>
+        <p id="mechanism"></p>
+        <p class="testLine"><b>试试看</b> <span id="test"></span></p>
+        <details><summary>原始摘记与启发</summary>
+                <p id="modalSummary"></p>
       <div class="note" id="note">
         <div class="row split"><strong>可复用启发</strong><button class="row" id="copyNote"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8h11v13H9zM15 5V3H4v13h2"/></svg> 复制启发</button></div>
         <p id="modalTakeaway"></p>
       </div>
+
+        </details>
+      </section>
+      <section id="practice" class="sheet" hidden>
+        <div id="labList" class="row" role="group" aria-label="切换练习"></div>
+        <div id="stage"></div>
+        <div id="motionActions" class="row" hidden>
+          <button class="pill red" id="doDrop">落印</button>
+          <button class="pill" id="slow" aria-pressed="false">慢放 ×⅓</button>
+        </div>
+        <p id="labHint"></p>
+        <div id="knobs"></div>
+        <div class="row split muted"><span>练习参数 · 自由试调</span><button id="restoreLab">恢复初始值</button></div>
+        <code id="parameter"></code>
+        <div class="row wrap">
+          <button id="takeLab" class="pill red">带进手记</button>
+          <button id="copyLab" class="pill">复制练习指令</button>
+        </div>
+        <details id="feels">
+          <summary>感觉不对？从现象找改法</summary><div id="feelChoices"></div>
+        </details>
+      </section>
+      <section id="journal" class="sheet" hidden>
+        <label>想用在哪儿<input id="destination" placeholder="作品名或具体的那一页" maxlength="100"></label>
+        <label>我只借这一点<textarea id="idea" rows="3" maxlength="900" placeholder="喜欢哪里？哪些要保留原样？"></textarea></label>
+        <button id="suggest" class="smallLink">填入示例</button>
+        <div class="testLine" id="pickedLab" hidden><span></span> <button class="smallLink" id="discardLab">移除参数</button></div>
+        <label>试过以后<textarea id="result" rows="2" maxlength="900" placeholder="哪里更顺手了，哪里还要改？"></textarea></label>
+        <div class="row wrap">
+          <button class="pill red" id="record">记入画板</button>
+          <button class="pill" id="brief">复制给 AI</button>
+        </div>
+        <p class="muted" id="draftStatus" role="status"></p>
+      </section>
       <div class="row wrap" id="boardSelector" role="group" aria-label="归入画板"></div>
       <div class="row wrap">
         <a class="pill red" id="modalVisitLink" target="_blank" rel="noopener noreferrer">访问原项目 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M6 5h13v13"/></svg></a>
@@ -275,60 +401,105 @@
 
   var SEED_ITEMS = [
     {
-      date: "2026-12-14",
-      category: "3D 工艺",
-      title: "Rain-dust/paper-vinyl",
-      url: "https://github.com/Rain-dust/paper-vinyl",
-      summary: "用纯 Three.js 制作的「唱片折纸」微缩世界 Agent Skill（v4.2.0），唱针落槽后盘面地形与建筑随旋转依次展开，并自带多角度抽帧验收与带声成片导出流程。",
-      takeaway: "1. 借鉴其 sample_frames.py 按固定时刻与多偏航角（如 -25°/0°/25°）自动抽帧对比的验收思路，补强 Three.js 自动化视觉检查脚本，专查翻页遮挡与材质高光；2. 学习用具体实物接触（落针、触水）承接动画重拍的节奏控制，提升 3D 翻页与书签夹交互的物理触感。",
-      image: ""
+        "date": "2026-12-15",
+        "category": "3D 工艺",
+        "title": "dmtrbrl/leafthrough",
+        "url": "https://github.com/dmtrbrl/leafthrough",
+        "summary": "基于 Three.js 的拟真 3D 翻页画册引擎，模拟纸张书脊拱起、随手势弯曲、纸纹透墨、0.1mm 真实深度排序与柔和阴影，支持 Web Component 与单对象嵌入。",
+        "takeaway": "可对照参考其书脊拱起曲线与真实深度间隙防穿插逻辑来打磨藏信册翻页手感；其近页优先加载与远页卸载策略可用于控制大画册显存占用。",
+        "image": ""
     },
     {
-      date: "2026-12-14",
-      category: "审美与排版",
-      title: "msradam/lokta",
-      url: "https://github.com/msradam/lokta",
-      summary: "以暖纸材质与茜草红、靛蓝等天然染料为底色的编辑风开源设计系统，全套自托管字体且全角色通过 WCAG 2.2 AA，用双层 Token 与 6 个限幅调节旋钮稳控全局视觉。",
-      takeaway: "1. 参照其 Primitives 原始色板与 Semantic 语义层分离加限幅旋钮的架构，将红蓝主色与纸感底色收束为少量可控变量；2. 借鉴 lokta-motion.css 仅设 5 个扁平动效原语并持久化减少动效偏好的克制写法，统一离线单文件 HTML 的交互手感。",
-      image: ""
+        "date": "2026-12-15",
+        "category": "设计系统",
+        "title": "VoltAgent/awesome-design-md",
+        "url": "https://github.com/voltagent/awesome-design-md",
+        "summary": "收录数十个真实产品 DESIGN.md 的开源合集，用单份纯文本 Markdown 锁死色板、排版、网格、动效与反模式禁区，让 AI 协作生成风格一致的界面。",
+        "takeaway": "适合将浮世绘红蓝和纸体系沉淀为项目根目录的 DESIGN.md，跨窗口协作时直接投喂防漂移；可借鉴其中编辑排版类案例量化留白与纸感规则。",
+        "image": ""
     },
     {
-      date: "2026-12-14",
-      category: "工作流",
-      title: "juandinella/microinteractions.dev",
-      url: "https://github.com/juandinella/microinteractions.dev",
-      summary: "支持慢动作拆解的轻量 UI 微交互研究库，每个案例附带时序参数、缓动曲线、无障碍说明与原生 CSS/Tailwind 源码，并提供 Agent Skill 与 /llms.txt 接口供编程 Agent 直接检索复用。",
-      takeaway: "1. 效仿其为每个微交互配「慢动作检视器 + 时序与缓动注释」的做法，在个人组件沉淀时把阻尼参数与键盘可达性写进同页说明，减少跨项目调参成本；2. 学习其通过 /llms.txt 与 Markdown 端点暴露规范文档的方式，让个人 DESIGN.md 更容易被 AI 编程工具准确读取并校验。",
-      image: ""
+        "date": "2026-12-15",
+        "category": "工作流",
+        "title": "Playwright 1.59–1.62 + Argos 视觉回归",
+        "url": "https://testdino.com/blog/ai-visual-regression-testing",
+        "summary": "面向 AI 改前端的轻量视觉回归组合：无损 WebP 基准截图对比、ARIA 边界框校验与带步骤标注的操作录屏回执，专抓代码无报错但页面悄悄错位的问题。",
+        "takeaway": "给往来帖（402×874 手机视口）和藏信册配最小化截图脚本，改版后自动检测滚动溢出与元素遮挡；截图前冻结动画并在确认变好后定向更新基准图。",
+        "image": ""
     },
     {
-      date: "2026-12-14",
-      category: "3D 工艺",
-      title: "dmtrbrl/leafthrough",
-      url: "https://github.com/dmtrbrl/leafthrough",
-      summary: "基于 Three.js 的拟真 3D 翻页画册引擎，模拟纸张书脊拱起、随手势弯曲、纸纹透墨、0.1mm 真实深度排序与柔和阴影，支持 Web Component 与单对象嵌入。",
-      takeaway: "可对照参考其书脊拱起曲线与真实深度间隙防穿插逻辑来打磨藏信册翻页手感；其近页优先加载与远页卸载策略可用于控制大画册显存占用。",
-      image: ""
+        "date": "2026-12-15",
+        "category": "3D 工艺",
+        "title": "Rain-dust/paper-vinyl",
+        "url": "https://github.com/Rain-dust/paper-vinyl",
+        "summary": "用纯 Three.js 制作的「唱片折纸」微缩世界 Agent Skill（v4.2.0），唱针落槽后盘面地形与建筑随旋转依次展开，并自带多角度抽帧验收与带声成片导出流程。",
+        "takeaway": "1. 借鉴其 sample_frames.py 按固定时刻与多偏航角（如 -25°/0°/25°）自动抽帧对比的验收思路，补强《藏信册》Three.js 自动化视觉检查脚本，专查翻页遮挡与材质高光；2. 学习用具体实物接触（落针、触水）承接动画重拍的节奏控制，提升 3D 翻页与书签夹交互的物理触感。",
+        "image": ""
     },
     {
-      date: "2026-12-14",
-      category: "设计系统",
-      title: "VoltAgent/awesome-design-md",
-      url: "https://github.com/voltagent/awesome-design-md",
-      summary: "收录数十个真实产品 DESIGN.md 的开源合集，用单份纯文本 Markdown 锁死色板、排版、网格、动效与反模式禁区，让 AI 协作生成风格一致的界面。",
-      takeaway: "适合把项目视觉规范沉淀为独立的 DESIGN.md，跨窗口协作时直接投喂防漂移；可借鉴其中编辑排版类案例量化留白与层级规则。",
-      image: ""
+        "date": "2026-12-15",
+        "category": "审美与排版",
+        "title": "msradam/lokta",
+        "url": "https://github.com/msradam/lokta",
+        "summary": "以暖纸材质与茜草红、靛蓝等天然染料为底色的编辑风开源设计系统，全套自托管字体且全角色通过 WCAG 2.2 AA，用双层 Token 与 6 个限幅调节旋钮稳控全局视觉。",
+        "takeaway": "1. 参照其 Primitives 原始色板与 Semantic 语义层分离加限幅旋钮的架构，将《拾艺录》和《藏信册》的红蓝主色与纸感底色收束为少量可控变量；2. 借鉴 lokta-motion.css 仅设 5 个扁平动效原语并持久化减少动效偏好的克制写法，统一离线单文件 HTML 的交互手感。",
+        "image": ""
     },
     {
-      date: "2026-12-14",
-      category: "工作流",
-      title: "Playwright 1.59–1.62 + Argos 视觉回归",
-      url: "https://testdino.com/blog/ai-visual-regression-testing",
-      summary: "面向 AI 改前端的轻量视觉回归组合：无损 WebP 基准截图对比、ARIA 边界框校验与带步骤标注的操作录屏回执，专抓代码无报错但页面悄悄错位的问题。",
-      takeaway: "给移动端单文件网页和 3D 项目配最小化截图脚本，改版后自动检测滚动溢出与元素遮挡；截图前冻结动画并在确认变好后定向更新基准图。",
-      image: ""
+        "date": "2026-12-15",
+        "category": "工作流",
+        "title": "juandinella/microinteractions.dev",
+        "url": "https://github.com/juandinella/microinteractions.dev",
+        "summary": "支持慢动作拆解的轻量 UI 微交互研究库，每个案例附带时序参数、缓动曲线、无障碍说明与原生 CSS/Tailwind 源码，并提供 Agent Skill 与 /llms.txt 接口供编程 Agent 直接检索复用。",
+        "takeaway": "1. 效仿其为每个微交互配「慢动作检视器 + 时序与缓动注释」的做法，在个人组件沉淀时把阻尼参数与键盘可达性写进同页说明，减少跨项目调参成本；2. 学习其通过 /llms.txt 与 Markdown 端点暴露规范文档的方式，让个人 DESIGN.md 更容易被 AI 编程工具准确读取并校验。",
+        "image": ""
+    },
+    {
+        "date": "2026-12-15",
+        "category": "设计网站",
+        "title": "Topinspo",
+        "url": "https://topinspo.design",
+        "summary": "独立设计师伊恩策划的高质感设计灵感站，按灵感作品、工具、设计 Skill、交互词汇、组件与提示词六大频道切片，左侧固定导航搭配右侧纯画廊瀑布流。",
+        "takeaway": "1. 善用其 Design Vocabulary（交互词汇）频道积累精准效果命名，让 AI 改交互时直接叫出效果名；2. 借鉴其卡片正面仅留视觉、短标题与单一分类的极简画廊密度。",
+        "image": ""
+    },
+    {
+        "date": "2026-12-15",
+        "category": "Vibe Coding",
+        "title": "Denotes (Design Engineer Notes)",
+        "url": "https://denotes.dev",
+        "summary": "专注「用 AI 做出不廉价的界面」的实战站点，通过前后对比拆解常见 AI 味模板与审美判断标准，并配套可落地的审美 Skill 思路。",
+        "takeaway": "1. 借鉴其「看出哪里廉价 -> 说清为什么 -> 让 AI 改对」的三步诊断语言，把模糊不满翻译成可执行修改指令；2. 学习其反套路叙事结构，避开大标题加三栏图标卡片的默认模板。",
+        "image": ""
+    },
+    {
+        "date": "2026-12-15",
+        "category": "设计网站",
+        "title": "Minimal Gallery",
+        "url": "https://minimal.gallery/",
+        "summary": "2013 年持续精选至今的极简网页设计画廊，只收录克制、功能清晰且排版考究的真实线上网站，是校准留白与层级审美的常驻参考。",
+        "takeaway": "1. 开新页面前快速扫一轮校准克制度，观察好作品如何仅靠留白、网格与字号阶梯撑起秩序；2. 拆解案例时重点看主色占比与细微边界处理，避免堆叠多余装饰。",
+        "image": ""
+    },
+    {
+        "date": "2026-12-15",
+        "category": "设计网站",
+        "title": "Godly",
+        "url": "https://godly.website/",
+        "summary": "每日更新的创意网页与交互动效精选画廊，覆盖 Web、Typography、Motion、3D 与 Editorial 等维度，展示真实线上页面的排版与动效实现。",
+        "takeaway": "1. 找编辑风排版或 3D/微交互参考时，按 Typography / Motion / 3D 分类筛选真实上线站点而非脱离上下文的概念图；2. 挑中案例后顺手记录首屏动线与滚动节奏，转成可复用模块。",
+        "image": ""
+    },
+    {
+        "date": "2026-12-15",
+        "category": "Vibe Coding",
+        "title": "animations.dev",
+        "url": "https://animations.dev/",
+        "summary": "前端设计工程师 Emil Kowalski 打造的 Web 动效实战站，系统拆解弹簧阻尼、缓动曲线、微交互手感与高性能动画实现细节。",
+        "takeaway": "1. 做单文件网页或 3D 交互收尾时，参照其阻尼与时长直觉调优按钮、弹窗和状态切换手感；2. 把高频好用的缓动参数固定成少量动效变量，避免同项目里动效节奏割裂。",
+        "image": ""
     }
-  ];
+];
 
   function readStore(key, fallback) {
     try {
@@ -432,6 +603,7 @@
     var iImg  = col(["封面图", "图片", "image", "cover"], -1);
 
     if ([iDate,iCat,iName,iUrl,iSum,iTak].includes(-1)) throw Error("缺少表头");
+    const extra = ['元素标签','核心机制','验收方法','适用阶段'].map(name=>h.indexOf(name));
     var out = [];
     for (var r = 1; r < rows.length; r++) {
       var c = rows[r];
@@ -446,6 +618,8 @@
         url: safeUrl(c[iUrl] || ""),
         summary: (c[iSum] || "").trim(),
         takeaway: (c[iTak] || "").trim(),
+        tags:(c[extra[0]] || '').trim(), how:(c[extra[1]] || '').trim(),
+        test:(c[extra[2]] || '').trim(), stage:(c[extra[3]] || '').trim(),
         image: safeUrl(c[iImg] || "")
       });
     }
@@ -556,12 +730,15 @@
     return BOARDS.includes(board) ? board : '';
   }
 
+  function group(it) {
+    return state.view==='saved' ? savedBoard(it) : state.view==='refs' ? lesson(it).stage : it.category;
+  }
   function renderChips(items, saved) {
     const bar = $('chipBar');
-    const labels = saved ? BOARDS : [...new Set(items.map(it => it.category))];
+    const labels = saved ? BOARDS : [...new Set(items.map(group))];
     const counts = new Map();
     items.forEach(it => {
-      const tag = saved ? savedBoard(it) : it.category;
+      const tag = group(it);
       counts.set(tag, (counts.get(tag) || 0) + 1);
     });
     if (!labels.includes(state.filter)) state.filter = '';
@@ -586,20 +763,22 @@
 
   function card(it, i) {
     const board = savedBoard(it);
+    const l=lesson(it), entry=notes.get(itemKey(it));
     const note = state.list && it.takeaway;
-    const text = note || it.summary || it.takeaway;
+    const text = note || (state.view==='saved' && entry && (entry.idea||entry.sample?.spec)) || it.how || it.summary || l.how || it.takeaway;
     const label = (board ? '取消收藏 ' : '收藏 ') + it.title;
     const url = safeUrl(it.url);
     return `<article class="pin" data-index="${i}">
       <div class="cover">${coverMarkup(it, false)}</div>
       <div class="caption">
-        <div class="meta row"><span>${esc(it.category)}</span><time>${esc(it.date)}</time></div>
+        <div class="meta row"><span>${esc(l.stage || it.category)}</span><time>${esc(it.date)}</time></div>
         <h3><button class="open">${esc(it.title)}</button></h3>
         <button class="save-btn" aria-label="${esc(label)}" aria-pressed="${!!board}" title="${esc(board || '收藏')}">${bookmarkIcon}</button>
         <p class="description">${note ? '<span class="tagline">可复用启发</span>' : ''}${esc(text)}</p>
         <div class="row foot">
           ${url ? `<a class="source-pill" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${esc(domainOf(url))}</span>${arrowIcon}</a>` : ''}
           ${board ? `<span class="board">${esc(board)}</span>` : ''}
+          <button class="try" aria-label="试一试${LABS[l.lab][0]} · ${esc(it.title)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5v13L14 8z"/></svg>试${LABS[l.lab][0]}</button>
           ${url || note ? `<button class="icon copy" title="复制${note?'启发':'链接'}" aria-label="复制${note?'启发':'链接'}">${copyIcon}</button>` : ''}
         </div>
       </div>
@@ -608,22 +787,28 @@
 
   function render() {
     const saved = state.view === 'saved';
-    const pool = saved ? state.items.filter(savedBoard) : state.items;
+    const refs=state.view==='refs';
+    const pool = saved ? state.items.filter(savedBoard) :
+      state.items.filter(it=> refs ? !!lesson(it).stage : state.search.trim() || !lesson(it).stage);
     const tokens = state.search.trim().toLowerCase().split(/\s+/);
-    $('tabExplore').setAttribute('aria-pressed', !saved);
+    $('tabExplore').setAttribute('aria-pressed', !saved && !refs);
+    $('tabRefs').setAttribute('aria-pressed',refs);
     $('tabSaved').setAttribute('aria-pressed', saved);
     $('gridBtn').setAttribute('aria-pressed', !state.list);
     $('listBtn').setAttribute('aria-pressed', state.list);
-    $('pageTitle').textContent = saved ? '我的画板' : '每日灵感';
+    $('pageTitle').textContent = saved ? '我的画板' : refs ? '常驻参考' : state.search.trim() ? '全部搜索' : '每日灵感';
     $('clearSearchBtn').hidden = !state.search;
     renderChips(pool, saved);
     state.visible = pool.filter(it => {
-      if (state.filter && (saved ? savedBoard(it) : it.category) !== state.filter) return false;
-      const hay = [it.title, it.category, it.url, it.date, it.summary, it.takeaway].join(' ').toLowerCase();
+      if (state.filter && group(it) !== state.filter) return false;
+      const l=lesson(it), entry=notes.get(itemKey(it));
+      const hay = [it.title, it.category, it.url, it.date, it.summary, it.takeaway, l.stage,l.question,l.how,l.test,
+        ...l.tags.map(t=>'#'+t), ...(entry?describe(entry):[])].join(' ').toLowerCase();
       return tokens.every(word => hay.includes(word));
     });
     $('resultCount').textContent = state.visible.length + ' 则' +
       (pool.length !== state.visible.length ? ' / 共 ' + pool.length + ' 则' : '');
+    $('exportStudy').hidden=!saved || !state.visible.length;
     wall.classList.toggle('list',state.list);
     wall.hidden = !state.visible.length;
     const end = Math.min(shown, state.visible.length);
@@ -632,14 +817,22 @@
     $('moreBtn').textContent = '继续浏览 · 还剩 ' + (state.visible.length - end) + ' 则';
     revealCovers(wall);
     $('emptyState').hidden = !wall.hidden;
+    $('resetView').dataset.target=state.view;
     if (!state.items.length) {
       $('emptyText').textContent = '当前数据源暂无可用记录。';
       $('resetView').textContent = '检查数据源';
       return;
     }
+    if (!saved && !pool.length) {
+      $('emptyText').textContent=refs?'还没有参考站。在表格中填写「适用阶段」即可收录。':'当前表格只有参考站。';
+      $('resetView').dataset.target=refs?'explore':'refs';
+      $('resetView').textContent=refs?'去探索':'看参考站';
+      return;
+    }
     const emptyBoard = saved && !pool.length;
     $('emptyText').textContent = emptyBoard ? '点项目右上角的书签，就能在这里找到它。' :
       (state.search ? '没有匹配的灵感，试试其他关键词。' : '这个画板还没有项目。');
+    if(emptyBoard) $('resetView').dataset.target='explore';
     $('resetView').textContent = emptyBoard ? '去探索' : '清空筛选';
   }
 
@@ -653,13 +846,14 @@
 
   // Keep the reading sequence stable even if an item moves to another board.
   let sequence = [], pos = 0;
-  function showItem(i) {
+  function showItem(i,pane='study') {
     if (!sequence[i]) return;
     pos = i;
     const it = state.current = sequence[i];
+    openLesson(it,pane);
     $('modalVisual').innerHTML = coverMarkup(it,true);
     revealCovers($('modalVisual'));
-    $('modalMeta').textContent = [it.category,it.date].filter(Boolean).join(' · ');
+    $('modalMeta').textContent = [lesson(it).stage || it.category,it.date].filter(Boolean).join(' · ');
     $('position').textContent = (i+1) + ' / ' + sequence.length;
     $('prevBtn').disabled = !i;
     $('nextBtn').disabled = i === sequence.length-1;
@@ -697,6 +891,9 @@
 
   async function copy(it, withNote=false) {
     const text = withNote ? [it.title,it.takeaway,it.url].filter(Boolean).join('\n') : it.url;
+    return copyText(text,withNote ? '已复制启发和出处' : '已复制链接');
+  }
+  async function copyText(text,message) {
     if (!text) return;
     try { await navigator.clipboard.writeText(text); }
     catch {
@@ -710,7 +907,7 @@
       catch { return notify('复制失败，请手动选取文字'); }
       finally { ta.remove(); focused.focus({preventScroll:true}); }
     }
-    notify(withNote ? '已复制启发和出处' : '已复制链接');
+    notify(message);
   }
 
   function go(view) {
@@ -725,7 +922,268 @@
     render();
   }
 
+  // These are exercises written for this wall. Numbers belong to the demo, not the source project.
+  const lessons = new Map([
+    ['github.com/dmtrbrl/leafthrough', ['page','翻页 触感 动效 纸张','书页为什么像硬板？','翻到一半，盯住书脊和外沿。书脊留在原位，纸的各段却转过不同的角度，页边也就有了弧度。','把弯度调到零，再调到一半。来回拖过中线，检查页根有没有漂走。','只借书页弯起的手感，保留原来的装订和版心。']],
+    ['github.com/voltagent/awesome-design-md',['ink','配色 规范 设计系统','让第二张卡沿用第一张的规矩','把颜色按用途命名。比如标记和编号共用一种强调色，正文另用墨色。改一处就知道哪些地方应该跟着变。','只换强调色，检查正文是否也被误改。把保留项写进下一轮任务书。','只借按用途命名的色板，字号和间距照旧。']],
+    ['testdino.com/blog/ai-visual-regression-testing',['type','排版 验收 视觉回归','多一个字，落款还在原位吗？','把改动前后的同一屏并排看。固定窗口宽度、字体和内容，先让动画停下来，才看得清哪一行挪了位置。','先记住段落末行，再增加留白，检查落款是否被挤出画面。','只借固定条件下的截图对比，先检查最窄一屏。']],
+    ['github.com/rain-dust/paper-vinyl',['motion','动效 触感 验收','哪一拍开始动？','先有一个看得见的接触点，再让下一件事发生。试着把落针和转动的关系换成一枚印章碰到纸、留下印迹。','放慢落印，盯住接触那一瞬。印泥有没有提前出现在纸上？','只借接触后才触发变化的节奏。']],
+    ['github.com/msradam/lokta',['ink','配色 材质 设计系统','一张纸上，红色该落在哪里？','纸色、墨色和强调色分工。先固定墨色，再看纸张冷暖会怎样影响同一枚红印。','先换纸色，再换印色。缩小画面，看最先读到的是题目还是编号。','只借纸、墨、印三种颜色的分工。']],
+    ['github.com/juandinella/microinteractions.dev',['motion','动效 触感 验收','慢放一次，找到生硬的那一帧','拆成进入、接触、离开三段。只改变进入曲线，比较匀速和加速下落的重量感。','慢放查接触点，再按原速度连试两次，看第二次操作有没有卡住。','只借慢放检查动作衔接的方法。']],
+    ['topinspo.design',['type','排版 词典 触感','写提示词前，先把感觉说清楚','觉得挤时，先分清是字行之间太近，还是文字贴着纸边。分别试一次行高和内边距。','一次只动一个值，看看哪一个解决了问题。','只用一个准确的词描述这轮改动。','构思交互']],
+    ['denotes.dev',['ink','配色 层级 验收','第一稿哪里抢了主角？','拿修改前后两稿对照，把颜色和布局分开判断。先让次要提示退到墨色，再决定是否需要改字号。','把印色调成墨色，看标题和图形谁先被注意到。','只借一次改一个变量的对照方式。','初稿自检']],
+    ['minimal.gallery',['type','排版 留白 层级','先看空白围出了什么形状','眯眼看首屏，找出最大的文字块、四边留白和对齐线。试着把相同的比例放到长一点的中文正文上。','慢慢加大页边空白，找到最后一行只剩一两个字的临界点。','只借页边与正文的比例，保留自己的字体。','确定版式']],
+    ['godly.website',['page','动效 排版 翻页','一场转场，视线追着什么走？','先找前后两幅画里都出现的东西。翻书时，书脊就是一个可以始终盯住的固定点。','把转场停在中段，遮住说明，看还能不能判断哪一页在动。','只借前后画面共享一个固定点的办法。','设计转场']],
+    ['animations.dev',['motion','动效 触感 缓动','用一样长的时间，做两种落印','时长决定动作占几拍，缓动决定哪一段最快。先固定时长再改曲线，观察碰到纸面之前的速度。','用匀速、加速各落一次，再试慢放。','只借下落时的加速度，松手后及时回位。','调校手感']]
+  ]);
+  function lesson(it) {
+    let key = '';
+    try { const u = new URL(it.url); key = (u.hostname.replace(/^www\./,'') + u.pathname.replace(/\/$/,'')).toLowerCase(); } catch {}
+    const [lab,tags,question,how,test,idea,stage] = lessons.get(key) || [];
+    return {lab:lab || 'type',tags:[...new Set([tags,it.tags].filter(Boolean).join(' ').split(/[#,，、\s]+/).filter(Boolean))],
+      question:question || '想把哪一点带进自己的作品？', how:it.how || how || it.takeaway || it.summary,
+      test:it.test || test || '先改一处，用自己的内容再看一遍，检查原来喜欢的部分是否还在。',
+      idea:idea || '',stage:it.stage || stage || ''};
+  }
+
+  const exercise={
+    page:'做一册可横向拖动的书，书脊固定，翻页时让纸逐渐弯曲，起止时铺平。',
+    type:'排一张有标题、两三行正文和落款的纸笺，用真实长短两段中文检查换行。',
+    motion:'做一个点按落印的动作。印章接触纸面才显出印迹，再松开回位。兼容减少动态效果。',
+    ink:'纸张和印章各用一个颜色变量。标题与正文用同一墨色，换纸色时保持不变。'
+  };
+  const LABS = {
+    page:['翻页','横向拖动书页。把弯度降到零，再试一次。',['翻到','%',0,100,34],['弯度','°',0,85,50]],
+    type:['排版','留意换行和落款。哪种间距读着最舒服？',['页边距','px',8,56,22],['行高','',1.1,2.4,1.7,0.05]],
+    ink:['配色','只动纸和印的颜色，留意正文的墨色。',['纸色','',['霜白','麦纸','青瓷','桃笺'],0,1],['印色','',['朱砂','松绿','群青','墨色'],0,0]],
+    motion:['落印','按下「落印」，看看印迹在哪一拍出现。',['下落','ms',120,900,360,20],['缓动','',['匀速','加速','先快后慢'],0,1]]
+  };
+  const papers = ['#fffdf5','#f6e8c9','#d9e8e3','#f8ded3'], inks = ['#b03924','#176354','#204b95','#192f47'];
+  const stamp = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v23l-4 2M6 14h11M6 23l10-5M17 17l9-10 9 10M20 18h12M19 22h14v10H19z" stroke="currentColor" fill="none" stroke-width="2.3"/></svg>';
+  // Project a strip of paper with constant arc length, rotating the local tangent along the sheet.
+  function paper(a,b) {
+    const t=a/100, curl=b*Math.PI/180*Math.sin(t*Math.PI), path=[], n=60;
+    let x=180,z=0;
+    for(let i=0;i<=n;i++){
+      const s=(i+.5)/n, angle=t*Math.PI + curl*(1-2*s);
+      path.push([x,59-z*.42,171-z*.16]);
+      x+=103/n*Math.cos(angle); z+=103/n*Math.sin(angle);
+    }
+    const edge=path[n];
+    const strips=path.slice(1).map(([x,y,h],i)=>{
+      const [px,py,ph]=path[i], light=Math.round(86+9*Math.cos(i/n*Math.PI-1.4)*Math.sin(Math.PI*t)-6*(1-i/n));
+      const c='hsl(41,68%,'+light+'%)';
+      return '<path stroke="'+c+'" stroke-width="1.6" fill="'+c+'" d="M'+px+' '+py+'L'+x+' '+y+' '+x+' '+h+' '+px+' '+ph+'Z"/>';
+    });
+    if(t>.5) strips.reverse();
+    return '<svg viewBox="0 0 360 204" aria-label="翻页曲面示意" role="img"><rect width="360" height="204" fill="#173c61"/>'+
+    '<rect x="69" y="55" width="222" height="124" rx="4" fill="#c45336"/><rect x="74" y="60" width="212" height="115" fill="#d3bfa0"/>'+
+    '<path fill="#f6e9ce" d="M75 58 Q127 53 180 59 Q233 53 285 58 V170 Q233 166 180 172 Q130 166 75 170Z"/>'+
+    '<circle cx="128" cy="100" r="19" fill="#c7472c"/><path d="M82 134L106 114 120 124 138 109 169 134Z" fill="#173c61"/>'+
+    '<g stroke="#173c61" stroke-width="1" opacity=".72">'+[0,1,2,3,4,5].map(i=>'<path d="M200 '+(95+i*7)+'h'+(i===5?34:62)+'"/>').join('')+'</g><circle cx="208" cy="79" r="6" fill="#c7472c"/>'+
+    '<defs><linearGradient id="spine"><stop stop-color="#483122" stop-opacity="0"/><stop offset=".5" stop-color="#483122" stop-opacity=".3"/><stop offset="1" stop-color="#483122" stop-opacity="0"/></linearGradient></defs>'+
+    '<rect x="164" y="59" width="32" height="112" fill="url(#spine)"/>'+
+    '<path fill="#55371a" opacity=".15" d="M180 59 L'+(edge[0]+z*.19)+' 64 v109 L180 171Z"/>'+strips.join('')+
+    '<path d="M'+edge[0]+' '+edge[1]+'V'+edge[2]+'" stroke="#ad8e61" stroke-width="1.3"/></svg>';
+  }
+  let mode, values, slow=false;
+  const defaults = name=>LABS[name].slice(2).map(x=>x[4]);
+  const valueName = (spec,val)=>Array.isArray(spec[2]) ? spec[2][val] : val+spec[1];
+  function specLine(){
+    const [title,,...specs]=LABS[mode];
+    return title+'练习 · '+specs.map((s,i)=>s[0]+' '+valueName(s,values[i])).join('，');
+  }
+  function drawLab(){
+    const [a,b]=values, box=$('stage');
+    box.className=mode;
+    const [,,...specs]=LABS[mode];
+    specs.forEach((s,i)=>$('val'+i).textContent=valueName(s,values[i]));
+    let code;
+    if(mode==='page'){
+      box.innerHTML=paper(a,b);
+      code='沿纸宽分成 60 段，书脊固定，每段长度不变。';
+    }else if(mode==='motion'){
+      box.innerHTML='<div class="block"></div><div class="mark">'+stamp+'</div>';
+      code='animation-duration: '+a+'ms; animation-timing-function: '+['linear','ease-in','ease-out'][b]+';';
+    }else{
+      const ink=mode==='ink', margin=ink?24:a, height=ink?1.7:b;
+      box.innerHTML='<div class="proof" style="padding:21px '+margin+'px;background:'+(ink?papers[a]:papers[1])+';--seal:'+(ink?inks[b]:inks[0])+'"><div class="row split"><strong>山间来信</strong>'+stamp+'</div><p style="line-height:'+height+'">沿着石阶走到尽头，风把一片松针吹进了书里。我合上书，带走一点山里的秋天。</p><small>拾艺录　／　习作 01</small></div>';
+      code=ink?'--paper: '+papers[a]+';  --seal: '+inks[b]+';':'padding-inline: '+a+'px;  line-height: '+b+';';
+    }
+    $('parameter').textContent=code;
+  }
+  function chooseLab(name,custom){
+    mode=name; values=custom ? [...custom] : defaults(mode);
+    const [,hint,...specs]=LABS[mode];
+    $('labHint').textContent=hint;
+    $('motionActions').hidden=mode!=='motion';
+    for(const btn of $('labList').children) btn.setAttribute('aria-pressed',btn.dataset.mode===name);
+    $('knobs').innerHTML=specs.map(([label,unit,min,max,start,step],i)=>{
+      const choices=Array.isArray(min);
+      return '<label class="knob"><span>'+label+'</span><input type="range" min="'+(choices?0:min)+'" max="'+(choices?min.length-1:max)+'" step="'+(step||1)+'" value="'+values[i]+'" data-n="'+i+'"><output id="val'+i+'"></output></label>';
+    }).join('');
+    drawLab();
+  }
+  function dropSeal(){
+    const d=values[0]*(slow?3:1);
+    drawLab();
+    const block=$('stage').querySelector('.block');
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      block.style.animation='drop '+d+'ms '+['linear','ease-in','ease-out'][values[1]]+' forwards, lift '+d*.75+'ms ease-out '+(d+70)+'ms forwards';
+    $('stage').querySelector('.mark').style.animation='inkIn 1ms steps(1,end) '+(matchMedia('(prefers-reduced-motion: reduce)').matches?0:d)+'ms forwards';
+  }
+
+  const FEEL=[
+    ['看着挤','页边距 · padding-inline','type',[12,1.7],'只把左右页边距从 12px 往上调，看看哪一档让文字离开边缘又不挤出孤字。'],
+    ['行挤在一起','行高 · line-height','type',[22,1.1],'只增加行高，比较上下两行能不能一眼分清。'],
+    ['没重点','强调色 · accent','ink',[1,3],'把印色从墨色换成朱砂。正文不动，哪个位置最先吸引你？'],
+    ['颜色发脏','底色 · background','ink',[3,1],'只换纸色。观察同一枚绿印在不同纸面上的清晰度。'],
+    ['动效生硬','缓动 · easing','motion',[420,0],'先匀速落印，再换成加速。观察哪一次更有重量。'],
+    ['反应太慢','时长 · duration','motion',[900,1],'先落一次印，再把下落缩短到 260ms。观察按下到留下印迹的等待时间。'],
+    ['纸像硬板','弯曲 · curvature','page',[34,0],'在同一进度慢慢加大弯度，看页边和书脊之间何时出现弧线。'],
+    ['转场太快','进度 · progress','page',[12,55],'用手指沿书页横向来回拖动，检查中段有没有断开的瞬间。']
+  ];
+  function attachExamples(){
+    $('feelChoices').innerHTML=FEEL.map(([label,term],i)=>'<button data-ex="'+i+'">'+label+'<small>'+term+'</small></button>').join('');
+    $('feelChoices').onclick=e=>{
+      const btn=e.target.closest('button');
+      if(!btn) return;
+      const [,term,name,start,hint]=FEEL[btn.dataset.ex];
+      $('feels').open=false;
+      switchPane('practice');
+      chooseLab(name,start);
+      $('labHint').textContent=term+' · '+hint;
+    };
+    const area=$('stage');
+    let drag;
+    area.onpointerdown=e=>{
+      if(mode!=='page'||!e.isPrimary||e.button!==0) return;
+      drag=[e.clientX,values[0],e.pointerId];
+      area.setPointerCapture(e.pointerId);
+    };
+    area.onpointermove=e=>{
+      if(mode!=='page'||!drag||drag[2]!==e.pointerId) return;
+      values[0]=Math.max(0,Math.min(100,Math.round(drag[1]+(drag[0]-e.clientX)*170/area.clientWidth)));
+      $('knobs').querySelector('input').value=values[0];
+      drawLab();
+    };
+    area.onlostpointercapture=()=>{drag=null;};
+  }
+  const NOTES='shiyilu_study_v1';
+  const notes=new Map(Object.entries(readStore(NOTES,{}) || {}));
+  let picked=null;
+  function switchPane(name){
+    for(const b of $('reading').children){
+      b.setAttribute('aria-pressed',b.dataset.pane===name);
+      $(b.dataset.pane).hidden=b.dataset.pane!==name;
+    }
+    detail.scrollTop=0;
+  }
+  function openLesson(it,pane){
+    const l=lesson(it);
+    $('question').textContent=l.question;
+    $('mechanism').textContent=l.how;
+    $('test').textContent=l.test;
+    $('study').querySelector('details').open=false;
+    $('topicLinks').innerHTML=l.tags.map(tag=>'<button class="smallLink" data-tag="'+esc(tag)+'">#'+esc(tag)+'</button>').join('');
+    $('topicLinks').hidden=!l.tags.length;
+    const entry=notes.get(itemKey(it)) || {};
+    for(const id of ['destination','idea','result']) $(id).value=entry[id]||'';
+    $('suggest').hidden=!!entry.idea || !l.idea;
+    $('draftStatus').textContent=entry.title?'已读取本机手记':'草稿只保存在当前浏览器。';
+    picked=entry.sample || null;
+    renderPicked();
+    $('feels').open=false;
+    chooseLab(picked?.mode||l.lab,picked?.values);
+    switchPane(pane);
+  }
+  function renderPicked(){
+    $('pickedLab').hidden=!picked;
+    $('pickedLab').firstElementChild.textContent=picked?.spec || '';
+  }
+  function capture(){
+    const it=state.current;
+    const e={title:it.title,url:it.url,sample:picked};
+    for(const id of ['destination','idea','result']) e[id]=$(id).value;
+    return e;
+  }
+  function draft(){
+    const it=state.current, entry=capture();
+    const key=itemKey(it);
+    if(entry.idea || entry.destination || entry.result || entry.sample) notes.set(key,entry);
+    else notes.delete(key);
+    const ok=writeStore(NOTES,Object.fromEntries(notes));
+    $('draftStatus').textContent=ok?'草稿已存本机 · 记入画板后方便找回':'浏览器无法保存，请先复制手记。';
+    $('suggest').hidden=!!entry.idea || !lesson(it).idea;
+    return ok;
+  }
+  function describe(e){
+    return [e.destination && '用在「'+e.destination+'」',e.idea && (e.idea.startsWith('只借') ? e.idea : '只借这一点：'+e.idea),
+      e.sample?.spec,e.sample?.code,e.result && '试后记录：'+e.result].filter(Boolean);
+  }
+  function briefText(e){
+    return [...describe(e),e.sample && e.idea!==exercise[e.sample.mode] ? exercise[e.sample.mode] : '', '先做一个手机上能操作的小样，保留其他已确认的设计。','参考 · '+e.title,e.url].filter(Boolean).join('\n');
+  }
+  function getSample(){return {mode,values:[...values],spec:specLine(),code:$('parameter').textContent};}
+  function download(name,content,type){
+    const url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+    const a=document.createElement('a');
+    a.href=url; a.download=name; document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  function exportStudy(){
+    const lines=['# 拾艺录 · 我的画板',''];
+    for(const it of state.visible){
+      const e=notes.get(itemKey(it)) || {};
+      lines.push('## '+it.title,'',savedBoard(it),it.url,...describe(e),'',it.takeaway,'');
+    }
+    download('拾艺录-画板.md',lines.join('\n'),'text/markdown');
+  }
+  function bindStudy(){
+    $('reading').onclick=e=>{if(e.target.dataset.pane) switchPane(e.target.dataset.pane);};
+    $('labList').innerHTML=Object.entries(LABS).map(([k,[name]])=>'<button data-mode="'+k+'">'+name+'</button>').join('');
+    $('labList').onclick=e=>{if(e.target.dataset.mode) chooseLab(e.target.dataset.mode);};
+    $('knobs').oninput=e=>{ values[e.target.dataset.n]=Number(e.target.value);drawLab(); };
+    $('doDrop').onclick=dropSeal;
+    $('slow').onclick=()=>{slow=!slow;$('slow').setAttribute('aria-pressed',slow);dropSeal();};
+    $('restoreLab').onclick=()=>chooseLab(mode);
+    $('takeLab').onclick=()=>{
+      picked=getSample();renderPicked(); draft();switchPane('journal');
+      $('destination').focus({preventScroll:true});
+    };
+    $('discardLab').onclick=()=>{picked=null;renderPicked();draft();};
+    $('suggest').onclick=()=>{$('idea').value=lesson(state.current).idea;draft();};
+    $('journal').oninput=draft;
+    $('record').onclick=()=>{
+      const it=state.current;
+      if(!draft()) return;
+      if(!notes.has(itemKey(it))) return notify('先写下一点想法，或带入练习参数');
+      save(it,savedBoard(it)||BOARDS[1]);
+      if(savedBoard(it)) $('draftStatus').textContent='已存入本机画板 · '+savedBoard(it);
+    };
+    $('brief').onclick=()=>{
+      const e=capture();
+      if(!e.idea.trim() && !e.sample) return notify('先写下想借的一点，或带入练习参数');
+      copyText(briefText(e),'已复制手记与出处');
+    };
+    $('copyLab').onclick=()=>copyText(briefText({title:state.current.title,url:state.current.url,
+      sample:getSample(),idea:exercise[mode]}),'已复制练习指令与出处');
+    $('exportStudy').onclick=exportStudy;
+    $('topicLinks').onclick=e=>{
+      const tag=e.target.dataset.tag;
+      if(!tag) return;
+      state.view='explore';
+      state.filter='';
+      $('searchInput').value=state.search='#'+tag;
+      shown=batch;
+      detail.close();
+    };
+  }
+
   function bind() {
+    bindStudy();
+    attachExamples();
+    $('tabRefs').onclick = () => go('refs');
     $('logoHomeBtn').onclick = () => go('explore');
     $('tabExplore').onclick = () => go('explore');
     $('tabSaved').onclick = () => go('saved');
@@ -737,7 +1195,7 @@
     };
     $('gridBtn').onclick = () => layout(false);
     $('listBtn').onclick = () => layout(true);
-    $('resetView').onclick = () => !state.items.length ? $("drawerBtn").click() : go(state.view === 'saved' && !state.items.some(savedBoard) ? 'explore' : state.view);
+    $('resetView').onclick = () => !state.items.length ? $("drawerBtn").click() : go($('resetView').dataset.target);
     $('searchInput').oninput = e => { shown = batch; state.search = e.target.value; render(); };
     $('clearSearchBtn').onclick = () => {
       state.search = $('searchInput').value = '';
@@ -754,7 +1212,7 @@
       const index = Number(pin.dataset.index), it = state.visible[index];
       if (e.target.closest('.save-btn')) save(it);
       else if (e.target.closest('.copy')) copy(it,state.list && !!it.takeaway);
-      else { sequence = state.visible.slice(); showItem(index); }
+      else { sequence = state.visible.slice(); showItem(index,e.target.closest('.try')?'practice':'study'); }
     };
     $('boardSelector').innerHTML = BOARDS.map(name=>`<button class="board-pill">${name}</button>`).join('');
     $('boardSelector').onclick = e => {
@@ -766,7 +1224,7 @@
     $('prevBtn').onclick = () => showItem(pos-1);
     $('nextBtn').onclick = () => showItem(pos+1);
     detail.onkeydown = e => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input,textarea,select')) return;
       if (e.key === 'ArrowLeft') showItem(pos-1);
       if (e.key === 'ArrowRight') showItem(pos+1);
     };
@@ -802,17 +1260,9 @@
       sync($('csvUrlInput').value.trim(),true,true);
     };
     $('resetCsvBtn').onclick = () => sync(DEFAULT_CSV_URL,true,true);
-    $('exportJsonBtn').onclick = () => {
-      const url = URL.createObjectURL(new Blob([JSON.stringify(state.items,null,2)],{type:'application/json;charset=utf-8'}));
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'shiyilu_pins.json';
-      document.body.append(a);
-      a.click();
-      a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),1000);
-    };
+    $('exportJsonBtn').onclick = () => download('shiyilu_pins.json',JSON.stringify(state.items,null,2),'application/json');
   }
+
   function dateLabel(s) {
     const match = /^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?$/.exec(s.trim());
     if (!match) return s.trim();
