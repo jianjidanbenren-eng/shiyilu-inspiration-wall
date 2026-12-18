@@ -37,6 +37,7 @@
 <!-- RECENT_UPDATES_START -->
 | 日期 | 同步收录内容 |
 | ----- | ----- |
+| 2026-12-18 | 收录 3 条（审美与排版 / 3D 工艺 / Vibe Coding）：[Fonts In Use](https://fontsinuse.com/)、[ppmpreetham/three-blender](https://github.com/ppmpreetham/three-blender)、[Impeccable (impeccable.style)](https://impeccable.style/docs/) |
 | 2026-12-17 | 收录 3 条（设计系统 / 设计网站 / 审美与排版）：[Design Systems Surf](https://designsystems.surf/)、[Hoverstat.es](https://www.hoverstat.es/)、[playbox-dev/halftone-dithering-fx](https://github.com/playbox-dev/halftone-dithering-fx) |
 | 2026-12-16 | 收录 3 条（Vibe Coding / 设计网站 / 3D 工艺）：[AI for UI (aiforui.dev)](https://aiforui.dev/)、[userinterface.wiki](https://www.userinterface.wiki/)、[MengTo/sylva](https://github.com/MengTo/sylva) |
 | 2026-12-15 | 收录 11 条（Vibe Coding / 设计网站 / 工作流 / 审美与排版 / 3D 工艺 / 设计系统）：[animations.dev](https://animations.dev/)、[Godly](https://godly.website/)、[Minimal Gallery](https://minimal.gallery/)、[Denotes (Design Engineer Notes)](https://denotes.dev)、[Topinspo](https://topinspo.design)、[juandinella/microinteractions.dev](https://github.com/juandinella/microinteractions.dev)、[msradam/lokta](https://github.com/msradam/lokta)、[Rain-dust/paper-vinyl](https://github.com/Rain-dust/paper-vinyl)、[Playwright 1.59–1.62 + Argos 视觉回归](https://testdino.com/blog/ai-visual-regression-testing)、[VoltAgent/awesome-design-md](https://github.com/voltagent/awesome-design-md)、[dmtrbrl/leafthrough](https://github.com/dmtrbrl/leafthrough) |
