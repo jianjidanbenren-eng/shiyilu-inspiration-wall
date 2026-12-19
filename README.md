@@ -37,6 +37,7 @@
 <!-- RECENT_UPDATES_START -->
 | 日期 | 同步收录内容 |
 | ----- | ----- |
+| 2026-12-19 | 收录 3 条（设计网站 / 工作流 / 3D 工艺）：[MUUUUU.ORG](https://muuuuu.org/)、[mikezupper/modern-css-skill](https://github.com/mikezupper/modern-css-skill)、[paper-design/shaders](https://github.com/paper-design/shaders) |
 | 2026-12-18 | 收录 3 条（审美与排版 / 3D 工艺 / Vibe Coding）：[Fonts In Use](https://fontsinuse.com/)、[ppmpreetham/three-blender](https://github.com/ppmpreetham/three-blender)、[Impeccable (impeccable.style)](https://impeccable.style/docs/) |
 | 2026-12-17 | 收录 3 条（设计系统 / 设计网站 / 审美与排版）：[Design Systems Surf](https://designsystems.surf/)、[Hoverstat.es](https://www.hoverstat.es/)、[playbox-dev/halftone-dithering-fx](https://github.com/playbox-dev/halftone-dithering-fx) |
 | 2026-12-16 | 收录 3 条（Vibe Coding / 设计网站 / 3D 工艺）：[AI for UI (aiforui.dev)](https://aiforui.dev/)、[userinterface.wiki](https://www.userinterface.wiki/)、[MengTo/sylva](https://github.com/MengTo/sylva) |
