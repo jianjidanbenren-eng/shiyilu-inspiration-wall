@@ -37,6 +37,7 @@
 <!-- RECENT_UPDATES_START -->
 | 日期 | 同步收录内容 |
 | ----- | ----- |
+| 2026-12-20 | 收录 3 条（设计网站 / 设计系统 / 3D 工艺）：[Design Spells](https://designspells.com/)、[Utopia (utopia.fyi)](https://utopia.fyi/)、[ileivoivm/inkField](https://github.com/ileivoivm/inkField) |
 | 2026-12-19 | 收录 3 条（设计网站 / 工作流 / 3D 工艺）：[MUUUUU.ORG](https://muuuuu.org/)、[mikezupper/modern-css-skill](https://github.com/mikezupper/modern-css-skill)、[paper-design/shaders](https://github.com/paper-design/shaders) |
 | 2026-12-18 | 收录 3 条（审美与排版 / 3D 工艺 / Vibe Coding）：[Fonts In Use](https://fontsinuse.com/)、[ppmpreetham/three-blender](https://github.com/ppmpreetham/three-blender)、[Impeccable (impeccable.style)](https://impeccable.style/docs/) |
 | 2026-12-17 | 收录 3 条（设计系统 / 设计网站 / 审美与排版）：[Design Systems Surf](https://designsystems.surf/)、[Hoverstat.es](https://www.hoverstat.es/)、[playbox-dev/halftone-dithering-fx](https://github.com/playbox-dev/halftone-dithering-fx) |
