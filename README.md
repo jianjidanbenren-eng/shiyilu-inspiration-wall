@@ -37,6 +37,7 @@
 <!-- RECENT_UPDATES_START -->
 | 日期 | 同步收录内容 |
 | ----- | ----- |
+| 2026-12-23 | 收录 3 条（Vibe Coding / 审美与排版 / 3D 工艺）：[A1 Gallery MCP (a1.gallery)](https://www.a1.gallery/mcp)、[Bartosz Ciechanowski — Lights and Shadows](https://ciechanow.ski/lights-and-shadows/)、[google/three-live](https://github.com/google/three-live) |
 | 2026-12-22 | 收录 3 条（设计网站 / 审美与排版 / 工作流）：[Rauno.me Craft](https://rauno.me/craft)、[haruway/tonestamp](https://github.com/haruway/tonestamp)、[nexlabz/frontend-design-workflow](https://github.com/nexlabz/frontend-design-workflow) |
 | 2026-12-21 | 收录 3 条（设计网站 / 审美与排版 / 设计系统）：[Httpster](https://httpster.net/)、[NIPPON COLORS (日本の伝統色)](https://nipponcolors.com/)、[OKLCH Color Picker & Converter (oklch.com)](https://oklch.com/) |
 | 2026-12-20 | 收录 3 条（设计网站 / 设计系统 / 3D 工艺）：[Design Spells](https://designspells.com/)、[Utopia (utopia.fyi)](https://utopia.fyi/)、[ileivoivm/inkField](https://github.com/ileivoivm/inkField) |
