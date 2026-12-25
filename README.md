@@ -37,6 +37,7 @@
 <!-- RECENT_UPDATES_START -->
 | 日期 | 同步收录内容 |
 | ----- | ----- |
+| 2026-12-25 | 收录 3 条（审美与排版 / Vibe Coding / 设计系统）：[W3C CLREQ (中文排版需求)](https://github.com/w3c/clreq)、[TokenRollAI/juice](https://github.com/TokenRollAI/juice)、[hiteshbandhu/bevel](https://github.com/hiteshbandhu/bevel) |
 | 2026-12-24 | 收录 3 条（设计网站 / 审美与排版 / 设计系统）：[Cosmos (cosmos.so)](https://www.cosmos.so/)、[Butterick's Practical Typography](https://practicaltypography.com/)、[meodai/poline](https://github.com/meodai/poline) |
 | 2026-12-23 | 收录 3 条（Vibe Coding / 审美与排版 / 3D 工艺）：[A1 Gallery MCP (a1.gallery)](https://www.a1.gallery/mcp)、[Bartosz Ciechanowski — Lights and Shadows](https://ciechanow.ski/lights-and-shadows/)、[google/three-live](https://github.com/google/three-live) |
 | 2026-12-22 | 收录 3 条（设计网站 / 审美与排版 / 工作流）：[Rauno.me Craft](https://rauno.me/craft)、[haruway/tonestamp](https://github.com/haruway/tonestamp)、[nexlabz/frontend-design-workflow](https://github.com/nexlabz/frontend-design-workflow) |
