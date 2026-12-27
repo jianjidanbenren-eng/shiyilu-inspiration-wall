@@ -37,6 +37,7 @@
 <!-- RECENT_UPDATES_START -->
 | 日期 | 同步收录内容 |
 | ----- | ----- |
+| 2026-12-27 | 收录 3 条（设计网站 / 设计系统 / Vibe Coding）：[60fps.design](https://60fps.design/)、[Aresluna UI Style Guides Archive](https://aresluna.org/ui-style-guides/)、[finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) |
 | 2026-12-26 | 收录 3 条（设计网站 / 3D 工艺 / 工作流）：[MaxiBestOf](https://maxibestof.one/)、[gokayfem/glsl-studies](https://github.com/gokayfem/glsl-studies)、[educlopez/ui-craft](https://github.com/educlopez/ui-craft) |
 | 2026-12-25 | 收录 3 条（审美与排版 / Vibe Coding / 设计系统）：[W3C CLREQ (中文排版需求)](https://github.com/w3c/clreq)、[TokenRollAI/juice](https://github.com/TokenRollAI/juice)、[hiteshbandhu/bevel](https://github.com/hiteshbandhu/bevel) |
 | 2026-12-24 | 收录 3 条（设计网站 / 审美与排版 / 设计系统）：[Cosmos (cosmos.so)](https://www.cosmos.so/)、[Butterick's Practical Typography](https://practicaltypography.com/)、[meodai/poline](https://github.com/meodai/poline) |
