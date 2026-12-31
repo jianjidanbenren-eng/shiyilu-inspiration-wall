@@ -37,6 +37,7 @@
 <!-- RECENT_UPDATES_START -->
 | 日期 | 同步收录内容 |
 | ----- | ----- |
+| 2026-12-31 | 收录 3 条（设计网站 / 设计系统 / 审美与排版）：[Book Cover Archive](https://bookcoverarchive.com/)、[kaushalboii/color-combinations](https://github.com/kaushalboii/color-combinations)、[thijnperd/dither-studio](https://github.com/thijnperd/dither-studio) |
 | 2026-12-30 | 收录 3 条（设计网站 / 3D 工艺 / Vibe Coding）：[Dead Simple Sites](https://deadsimplesites.com/)、[wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)、[VaneAi888/dinggao-ui](https://github.com/VaneAi888/dinggao-ui) |
 | 2026-12-29 | 收录 3 条（设计系统 / 工作流 / 3D 工艺）：[Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev)、[Manavarya09/design-extract (designlang)](https://github.com/Manavarya09/design-extract)、[xikhar/papercraft](https://github.com/xikhar/papercraft) |
 | 2026-12-28 | 收录 3 条（设计网站 / 3D 工艺 / 审美与排版）：[typo/graphic posters](https://www.typographicposters.com/)、[kanaworksai-hue/sozai-search-mcp](https://github.com/kanaworksai-hue/sozai-search-mcp)、[chenglou/pretext](https://github.com/chenglou/pretext) |
@@ -50,7 +51,6 @@
 | 2026-12-20 | 收录 3 条（设计网站 / 设计系统 / 3D 工艺）：[Design Spells](https://designspells.com/)、[Utopia (utopia.fyi)](https://utopia.fyi/)、[ileivoivm/inkField](https://github.com/ileivoivm/inkField) |
 | 2026-12-19 | 收录 3 条（设计网站 / 工作流 / 3D 工艺）：[MUUUUU.ORG](https://muuuuu.org/)、[mikezupper/modern-css-skill](https://github.com/mikezupper/modern-css-skill)、[paper-design/shaders](https://github.com/paper-design/shaders) |
 | 2026-12-18 | 收录 3 条（审美与排版 / 3D 工艺 / Vibe Coding）：[Fonts In Use](https://fontsinuse.com/)、[ppmpreetham/three-blender](https://github.com/ppmpreetham/three-blender)、[Impeccable (impeccable.style)](https://impeccable.style/docs/) |
-| 2026-12-17 | 收录 3 条（设计系统 / 设计网站 / 审美与排版）：[Design Systems Surf](https://designsystems.surf/)、[Hoverstat.es](https://www.hoverstat.es/)、[playbox-dev/halftone-dithering-fx](https://github.com/playbox-dev/halftone-dithering-fx) |
 <!-- RECENT_UPDATES_END -->
 
 ## 带走什么，从哪里开始
