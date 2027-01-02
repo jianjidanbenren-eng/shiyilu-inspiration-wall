@@ -37,6 +37,7 @@
 <!-- RECENT_UPDATES_START -->
 | 日期 | 同步收录内容 |
 | ----- | ----- |
+| 2027-01-02 | 收录 3 条（设计网站 / Vibe Coding / 审美与排版）：[Siiimple](https://siiimple.com/)、[tony-sha/pressplot](https://github.com/tony-sha/pressplot)、[theesfeld/presswork](https://github.com/theesfeld/presswork) |
 | 2027-01-01 | 收录 3 条（设计网站 / 3D 工艺 / 工作流）：[The Pudding](https://pudding.cool/)、[manthrax/nedo-webgpu](https://github.com/manthrax/nedo-webgpu)、[tangyistudio/web-audio-kit](https://github.com/tangyistudio/web-audio-kit) |
 | 2026-12-31 | 收录 3 条（设计网站 / 设计系统 / 审美与排版）：[Book Cover Archive](https://bookcoverarchive.com/)、[kaushalboii/color-combinations](https://github.com/kaushalboii/color-combinations)、[thijnperd/dither-studio](https://github.com/thijnperd/dither-studio) |
 | 2026-12-30 | 收录 3 条（设计网站 / 3D 工艺 / Vibe Coding）：[Dead Simple Sites](https://deadsimplesites.com/)、[wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)、[VaneAi888/dinggao-ui](https://github.com/VaneAi888/dinggao-ui) |
@@ -50,7 +51,6 @@
 | 2026-12-22 | 收录 3 条（设计网站 / 审美与排版 / 工作流）：[Rauno.me Craft](https://rauno.me/craft)、[haruway/tonestamp](https://github.com/haruway/tonestamp)、[nexlabz/frontend-design-workflow](https://github.com/nexlabz/frontend-design-workflow) |
 | 2026-12-21 | 收录 3 条（设计网站 / 审美与排版 / 设计系统）：[Httpster](https://httpster.net/)、[NIPPON COLORS (日本の伝統色)](https://nipponcolors.com/)、[OKLCH Color Picker & Converter (oklch.com)](https://oklch.com/) |
 | 2026-12-20 | 收录 3 条（设计网站 / 设计系统 / 3D 工艺）：[Design Spells](https://designspells.com/)、[Utopia (utopia.fyi)](https://utopia.fyi/)、[ileivoivm/inkField](https://github.com/ileivoivm/inkField) |
-| 2026-12-19 | 收录 3 条（设计网站 / 工作流 / 3D 工艺）：[MUUUUU.ORG](https://muuuuu.org/)、[mikezupper/modern-css-skill](https://github.com/mikezupper/modern-css-skill)、[paper-design/shaders](https://github.com/paper-design/shaders) |
 <!-- RECENT_UPDATES_END -->
 
 ## 带走什么，从哪里开始
